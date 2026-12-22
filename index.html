@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="愿你的每一个冬天，都有星光和温暖。轻触圣诞树，展开一片星河。">
+<meta name="description" content="岁岁安康，芸芸星海皆为你闪烁。轻触雪花，开启属于你的圣诞夜。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#041222">
 <title>银雾星河 · Merry Christmas</title>
@@ -28,7 +28,7 @@ body>canvas{position:fixed;inset:0;width:100%;height:100%}
 #dateMark{right:4vw;font-variant-numeric:tabular-nums;letter-spacing:.11em}
 #countdown{margin-left:10px;padding-left:12px;border-left:1px solid #fcf2ff69;letter-spacing:.12em}
 /* 标题居中置于圣诞树顶部，适配桌面与手机 */
-#title{position:fixed;left:50%;top:max(2.6vh,env(safe-area-inset-top));bottom:auto;width:min(86vw,460px);transform:translateX(-50%);pointer-events:none;transition:opacity .4s;text-align:center;z-index:2}
+#title{position:fixed;left:50%;top:max(2.6vh,env(safe-area-inset-top));bottom:auto;width:min(86vw,460px);transform:translateX(-50%);pointer-events:none;transition:opacity .75s ease;text-align:center;z-index:2}
 #title h1{margin:0;font-family:'Allura','Snell Roundhand','Apple Chancery','Brush Script MT',cursive;font-weight:400;font-size:clamp(44px,6.4vw,76px);line-height:1.08;letter-spacing:.04em;color:#fff8fc;text-shadow:0 0 18px rgba(244,225,255,.72),0 0 42px rgba(198,176,255,.42),0 2px 6px rgba(5,4,18,.65);white-space:nowrap}
 #title .flourish{display:block;width:min(58%,220px);height:12px;margin:2px auto 0;overflow:visible}
 #title p{display:block;letter-spacing:.2em;margin:8px 0 0;color:#f7f1ff;font:400 clamp(13px,1.08vw,16px)/1.6 "Noto Serif SC","PingFang SC","Microsoft YaHei",serif;white-space:nowrap;text-align:center;text-shadow:0 0 14px rgba(235,215,255,.55),0 1px 6px rgba(6,4,18,.85)}
@@ -105,36 +105,19 @@ hr{border:0;border-top:1px solid #ffffff28;margin:17px 0}
  #bar{bottom:9px}#tools{bottom:9px}#tip{display:none}#help{display:none}
  #settings{bottom:50px;max-height:calc(100dvh - 64px)}
 }
-#introOverlay{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 48%,#13122a 0%,#050513 65%,#02020a 100%);transition:opacity .9s ease,visibility .9s ease;cursor:pointer;overflow:hidden}
+/* 开场覆盖层与提示文字样式 */
+#introOverlay{position:fixed;inset:0;z-index:20;background:transparent;transition:opacity .9s ease,visibility .9s ease;cursor:pointer;overflow:hidden;touch-action:manipulation}
 #introOverlay.done{opacity:0;visibility:hidden;pointer-events:none}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#introHint{position:absolute;left:50%;top:calc(50% + 92px);transform:translateX(-50%);font:400 13px/1.6 "Noto Serif SC","PingFang SC",serif;letter-spacing:.26em;color:#e8dcff;text-shadow:0 0 16px rgba(210,190,255,.75);pointer-events:none;white-space:nowrap;animation:introPulse 2.2s ease-in-out infinite;transition:opacity .35s}
-@keyframes introPulse{0%,100%{opacity:.42;transform:translateX(-50%) scale(.98)}50%{opacity:1;transform:translateX(-50%) scale(1.02)}}
-/* 开场期间隐藏主界面元素，动画完成后依次柔和浮现 */
-body.intro-active #title,
-body.intro-active #bar,
-body.intro-active #tools,
-body.intro-active #yearMark,
-body.intro-active #dateMark,
-body.intro-active #tip {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-#title,#bar,#tools,#yearMark,#dateMark,#tip{
-  transition: opacity .85s ease;
-}
-#introOverlay{
-  background: transparent !important;
-}
-#introHint{
-  top: calc(50% + 86px);
-  font-size: 13px;
-  letter-spacing: .28em;
-  color: rgba(235,232,255,.82);
-}
+#introHint{position:absolute;left:50%;top:calc(46% + 86px);transform:translateX(-50%);font:400 13px/1.6 "Noto Serif SC","PingFang SC",serif;letter-spacing:.28em;color:rgba(235,232,255,.82);text-shadow:0 0 16px rgba(210,190,255,.7);pointer-events:none;white-space:nowrap;animation:introPulse 2.4s ease-in-out infinite;transition:opacity .45s ease}
+#introHint.fading{animation:none !important;opacity:0 !important}
+@keyframes introPulse{0%,100%{opacity:.38;transform:translateX(-50%) scale(.985)}50%{opacity:.92;transform:translateX(-50%) scale(1.015)}}
+/* 开场期间分阶段隐藏界面元素，动画尾声依次柔和浮现 */
+.intro-ui-hidden{opacity:0 !important;pointer-events:none !important}
+#title,#bar,#tools,#yearMark,#dateMark,#tip{transition:opacity .85s ease}
 </style>
 </head>
-<body class="intro-active"><noscript>请用支持 JavaScript 的浏览器打开这棵圣诞树。</noscript>
+<body><noscript>请用支持 JavaScript 的浏览器打开这棵圣诞树。</noscript>
 <div id="introOverlay" role="button" aria-label="轻触雪花，开启属于你的圣诞夜">
 <canvas id="introCanvas"></canvas>
 <div id="introHint">轻触雪花，开启属于你的圣诞夜</div>
@@ -143,10 +126,10 @@ body.intro-active #tip {
 <canvas id="shade" aria-hidden="true"></canvas>
 <canvas id="pointsLayer" aria-hidden="true"></canvas>
 <canvas id="stage" aria-label="3D 粒子圣诞树，可拖动旋转、缩放，点击插画查看"></canvas>
-<div id="yearMark">✧　CHRISTMAS <span id="year"></span></div>
-<div id="dateMark">12.25 <span id="countdown"></span></div>
+<div id="yearMark" class="intro-ui-hidden">✧　CHRISTMAS <span id="year"></span></div>
+<div id="dateMark" class="intro-ui-hidden">12.25 <span id="countdown"></span></div>
 
-<header id="title">
+<header id="title" class="intro-ui-hidden">
 <h1 aria-label="Merry Christmas">Merry Christmas</h1>
 <svg class="flourish" viewBox="0 0 220 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -162,8 +145,8 @@ body.intro-active #tip {
 <p id="wish">岁岁安康，芸芸星海皆为你闪烁</p>
 </header>
 
-<nav id="tools" aria-label="显示方式"><button class="round" id="full" title="全屏" aria-label="全屏" data-icon="full"></button></nav>
-<nav id="bar" aria-label="圣诞树互动">
+<nav id="tools" class="intro-ui-hidden" aria-label="显示方式"><button class="round" id="full" title="全屏" aria-label="全屏" data-icon="full"></button></nav>
+<nav id="bar" class="intro-ui-hidden" aria-label="圣诞树互动">
 <button id="burst" data-icon="magic"><span id="burstText">散开</span></button>
 <button id="album" data-icon="images">插画</button>
 <button id="camera" data-icon="hand"><span id="cameraText">手势</span></button>
@@ -171,7 +154,7 @@ body.intro-active #tip {
 <button id="config" aria-label="设置" aria-expanded="false" data-icon="sliders">设置</button>
 <button id="shareBtn" data-icon="share">分享</button>
 </nav>
-<div id="tip">拖动旋转　·　滚轮缩放　·　点击插画查看</div>
+<div id="tip" class="intro-ui-hidden">拖动旋转　·　滚轮缩放　·　点击插画查看</div>
 
 <section class="glass" id="settings" hidden>
 <div class="row"><h2>场景设置</h2><button data-icon="x" aria-label="收起设置" id="hide"></button></div>
@@ -225,7 +208,7 @@ const $=id=>document.getElementById(id), icons={
 for(const b of document.querySelectorAll('[data-icon]'))b.insertAdjacentHTML('afterbegin','<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[b.dataset.icon]+'"/></svg>');
 let toastID;
 function toast(msg){clearTimeout(toastID);$('toast').textContent=msg;$('toast').hidden=false;toastID=setTimeout(()=>$('toast').hidden=true,3200)}
-const PI=Math.PI,TAU=2*PI,{sin,cos,pow,sqrt,min,max,abs,floor}=Math,clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,f)=>a+(b-a)*f;
+const PI=Math.PI,TAU=2*PI,{sin,cos,pow,sqrt,min,max,abs,floor,exp}=Math,clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,f)=>a+(b-a)*f;
 let seed=42;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const sym=()=>rand()*2-1, pick=a=>a[floor(rand()*a.length)];
@@ -312,7 +295,8 @@ function resize(){
  const bd=min(devicePixelRatio||1,2,sqrt(2650000/(W*H)),2800/max(W,H));
  sky.canvas.width=Math.round(W*bd);sky.canvas.height=Math.round(H*bd);
  sky.setTransform(bd,0,0,bd,0,0);
- paintSky()
+ paintSky();
+ if(introState!=='FINISHED')syncIntroSize();
 }
 function weather(t){
  for(const [x,y,f,r] of stars){
@@ -402,7 +386,6 @@ function grow(){
    }
   }
  }
- // 增加内部与外围的星尘密度，让树身和星河更饱满
  for(let i=0;i<9000;i++){
   const f=rand()**.63,a=rand()*TAU,r=(.014+.345*f)*(.59+.46*rand());
   addPoint(r,a,f,pick([0,1,2,3,3,4,5,6]),.0014+rand()**3*.0044)
@@ -440,12 +423,17 @@ precision highp float;
 attribute vec3 home, cloud, info;
 uniform vec4 view, turn, effect, center;
 uniform float uReveal;
+uniform vec3 uIntroFx;
 varying mediump vec2 tile;
 varying mediump float visibility;
 void main(){
  float p=effect.x, kind=info.x;
  float fromBottom=clamp(0.5-home.y,0.0,1.0);
  float revealAlpha=smoothstep(fromBottom-0.08,fromBottom+0.02,uReveal);
+ // 开场螺旋经过时的局部星光增强 + 树顶点亮后的自顶向下闪耀波（结束后归零，不改变原树亮度）
+ float localBoost=exp(-pow((fromBottom-uIntroFx.x)*10.5,2.0))*uIntroFx.y;
+ float waveBoost=uIntroFx.z>=0.0 ? exp(-pow((fromBottom-uIntroFx.z)*7.5,2.0))*0.42 : 0.0;
+ float introGlow=1.0+localBoost+waveBoost;
  vec3 xyz=mix(home,cloud*vec3(effect.y,effect.z,1.0),p)
           +effect.w*vec3(cloud.z*.28,cloud.x*.22,-cloud.x*.34);
  float x=dot(xyz.xz,turn.xy), z=dot(xyz.zx,vec2(turn.x,-turn.y));
@@ -461,11 +449,12 @@ void main(){
   float pulse=sin(info.z+center.z*(kind==11.0?2.2:2.9)+home.y*3.);
   r*=max(.14,1.+center.w*(kind>=11.? .83:.48)*pulse);
  }
+ r*=mix(1.0,1.22,clamp(localBoost+waveBoost,0.0,1.0));
  gl_PointSize=max(1.4,r);
  float front=smoothstep(-.18,.09,depth);
  float visible=mix(.16,.91,front);
  if(kind>=8.)visible*=smoothstep(-.11,.04,depth);
- visibility=mix(visible,.89,p)*min(1.,r*r*.42)*revealAlpha;
+ visibility=mix(visible,.89,p)*min(1.,r*r*.42)*revealAlpha*introGlow;
  if(kind<4.) visibility*=.77;
  tile=vec2(mod(kind,4.),floor(kind*.25));
 }`;
@@ -498,6 +487,7 @@ function initGPU(){
   gl.useProgram(pr);
   const loc=['view','turn','effect','center'].map(n=>gl.getUniformLocation(pr,n));
   const uRevealLoc=gl.getUniformLocation(pr,'uReveal');
+  const uIntroFxLoc=gl.getUniformLocation(pr,'uIntroFx');
   const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   for(const [i,n] of ['home','cloud','info'].entries()){
    const a=gl.getAttribLocation(pr,n);
@@ -536,6 +526,11 @@ function initGPU(){
     gl.uniform4f(loc[2],p,sx,sy,fly);
     gl.uniform4f(loc[3],X,cy,t,twinkle);
     gl.uniform1f(uRevealLoc,introState==='FINISHED'?1.2:revealHeight);
+    if(introState==='FINISHED'){
+     gl.uniform3f(uIntroFxLoc,0,0,-1);
+    }else{
+     gl.uniform3f(uIntroFxLoc,introBoostY,introBoostStrength,introWaveY);
+    }
     gl.drawArrays(gl.POINTS,0,count)
    }
   }
@@ -648,15 +643,14 @@ function cacheLayers(){
  });
  const shade=$('shade');shade.width=shade.height=640;
  shade.getContext('2d').drawImage(shadeCache,0,0);
- // 7 套各不相同的礼盒配色与朝向
  boxes=[
- gift(['#dc8a9e','#794c72','#ffd8d6','#ffedd0'],1),   // 0 玫瑰粉 + 香槟金带
- gift(['#e3c3ab','#a27772','#fff6e9','#b87a4f'],-1),  // 1 奶油杏 + 焦糖带
- gift(['#ba9dd9','#654883','#edd4f3','#fff4ea'],1),   // 2 星雾紫 + 珍珠白带
- gift(['#8ab0d6','#4b668f','#d9ecff','#ffe3a8'],-1),  // 3 冰川蓝 + 暖金带
- gift(['#78a89a','#426b61','#d6f2e8','#ffeed0'],1),   // 4 雾松绿 + 米金带
- gift(['#c97b78','#7a3f45','#f9d5d3','#ffe8b5'],-1),  // 5 浆果红 + 浅金带
- gift(['#e8dcc8','#9e8e78','#fffaf0','#b9859e'],1)    // 6 珍珠白 + 烟粉带
+ gift(['#dc8a9e','#794c72','#ffd8d6','#ffedd0'],1),
+ gift(['#e3c3ab','#a27772','#fff6e9','#b87a4f'],-1),
+ gift(['#ba9dd9','#654883','#edd4f3','#fff4ea'],1),
+ gift(['#8ab0d6','#4b668f','#d9ecff','#ffe3a8'],-1),
+ gift(['#78a89a','#426b61','#d6f2e8','#ffeed0'],1),
+ gift(['#c97b78','#7a3f45','#f9d5d3','#ffe8b5'],-1),
+ gift(['#e8dcc8','#9e8e78','#fffaf0','#b9859e'],1)
  ].map(softGift);
  flare=sprite(640,c=>{
   halo(c,0,0,.99,theme[4],.52);halo(c,0,0,.58,theme[5],.56);halo(c,0,0,.28,'#fff2fb',1);
@@ -688,7 +682,6 @@ function floorLight(t,x,y,s){
 function presents(x,y,s,t){
  if(giftsReveal<=0.005)return;
  ctx.save();
- // 精简为 7 个礼盒，整体略放大，每个样式各不相同
  const positions=[
   [-.275,-.032,.142,0],
   [-.145,-.006,.122,3],
@@ -761,8 +754,7 @@ function renderTree(t){
     if(photosReveal<=0.005)continue;
     ctx.globalCompositeOperation='source-over';
     let n=kind-16,a=clamp((o.depth+.018)/(.022+(o.y+.5)*.147));
-    const cardAlpha=introState==='FINISHED'?1:clamp((photosReveal*1.35)-(n/photoCount())*.35);
-    // 散开时让照片柔和虚化并略微半透明
+    const cardAlpha=introState==='FINISHED'?1:clamp((photosReveal*1.4)-(n/photoCount())*.42);
     const opacity=mix(a,.68,p)*cardAlpha;
     if(opacity<.02)continue;
     const w=mix(o.k*o.size*(n<uploaded?1.55:1),min(W*(photoCount()<=8?.145:.105),S*(photoCount()<=8?.153:.111)),p),h=w*1.21,rot=.16*sin(n*37+.55)+.045*cos(t+n);
@@ -787,7 +779,9 @@ function renderTree(t){
     const fromBottom=clamp(0.5-o.y,0,1);
     const rev=clamp((revealHeight-(fromBottom-0.08))/0.10);
     if(rev<=0.01)continue;
-    ctx.globalAlpha=mix(.15+.85*back,.54,p)*rev;
+    const boost=exp(-pow((fromBottom-introBoostY)*10.5,2))*introBoostStrength;
+    const wave=introWaveY>=0?exp(-pow((fromBottom-introWaveY)*7.5,2))*0.42:0;
+    ctx.globalAlpha=min(1,mix(.15+.85*back,.54,p)*rev*(1+boost+wave));
    }
    ctx.globalCompositeOperation='lighter';
    ctx.drawImage(sprites[kind],o.u-w*.5,o.v-w*.5,w,w)
@@ -880,378 +874,1024 @@ function monitor(now,dt){
   statsTime=now;frames=0
  }
 }
-// ==================== 开场动画状态机与参数（可按需微调） ====================
-let introState='WAITING';      // WAITING | FALLING | BOUNCE_ONE | BOUNCE_TWO | SPIRAL | IGNITION | REVEAL | FINISHED
-let introElapsed=0;            // 触发后的累计秒数（不含后台暂停）
-let revealHeight=-0.1;         // 圣诞树粒子逐层点亮高度（-0.1 隐藏 -> 1.2 全亮）
-let crownReveal=0, floorReveal=0, giftsReveal=0, photosReveal=0;
-const INTRO_CONFIG={
- snowflakeSize: 44,            // 等待时雪花半径（像素）
- spiralTurns: 4.5,             // 绕树螺旋上升圈数
- bounceHeight1: 0.24,          // 第一次弹跳相对高度
- bounceHeight2: 0.16,          // 第二次弹跳相对高度
- tBounce1End: 1.5,             // 第一阶段结束时间（秒）
- tBounce2End: 2.8,             // 第二阶段结束时间（秒）
- tSpiralEnd: 6.5,              // 螺旋上升结束时间（秒）
- tIgnitionEnd: 7.5,            // 树顶点亮结束时间（秒）
- tRevealEnd: 8.5               // 全部元素呈现结束时间（秒）
-};
-const introOverlay=$('introOverlay'),introCanvas=$('introCanvas'),introHint=$('introHint');
-const ic=introCanvas.getContext('2d');
-let snowSprite=null, introTrails=[], introSparks=[], introRings=[];
-let introAmbient=[], introBounced1=false, introBounced2=false;
 
+// =========================================================================
+// 开场动画模块（独立封装，动画结束后彻底释放资源，不改动最终圣诞树外观）
+// =========================================================================
+const INTRO_CONFIG={
+ // --- 雪花尺寸与旋转 ---
+ snowflakeWaitSize: 44,        // 等待点击时的雪花半径（px）
+ snowflakeBounceSize: 25,      // 弹跳阶段的雪花半径（px）
+ snowflakeTipRatio: 0.92,      // 冰晶尖端触地判定比例（精确计算接触点）
+
+ // --- 时间轴（总时长约 9.1 秒）---
+ tWakeEnd: 0.28,               // 苏醒微抬结束（秒）
+ tHit1: 1.50,                  // 第一次精确触地时刻（秒）
+ tPause1End: 1.56,             // 第一次触地约 60ms 停顿结束（秒）
+ tHit2: 2.84,                  // 第二次精确触地时刻（秒）
+ tPause2End: 2.90,             // 第二次触地约 60ms 停顿结束（秒）
+ tTransEnd: 3.38,              // 第二次触地 -> 螺旋入口三次贝塞尔过渡结束（秒）
+ tSpiralEnd: 7.08,             // 4.5 圈 3D 螺旋上升结束（秒）
+ tIgniteEnd: 8.18,             // 树顶停顿、冰晶解体汇聚与星耀波结束（秒）
+ tRevealEnd: 9.15,             // 礼盒、12 张照片与界面错落浮现结束（秒）
+
+ // --- 弹跳与螺旋物理 ---
+ wakeLift: 0.055,              // 点击后苏醒微抬高度（相对树高 S）
+ bounce1Peak: 0.14,            // 第一次下落抛物线顶点上扬（相对 S）
+ bounce2Peak: 0.22,            // 第二次弹跳最高高度（低于起点，体现能量损失）
+ spiralTurns: 4.5,             // 绕圣诞树外围螺旋上升圈数
+ spiralBaseRadius: 0.39,       // 螺旋底部半径（与原树底轮廓匹配）
+
+ // --- 拖尾与粒子池 ---
+ trailMaxPoints: 58,           // 流光拖尾最大采样点数
+ trailSampleDt: 0.013,         // 拖尾时间采样间隔（秒，帧率无关）
+ trailMinDist: 3.5,            // 拖尾最小采样间距（px）
+ poolSize: 640,                // 临时粒子对象池容量（零 GC 抖动）
+ splashMobile: 92,             // 手机端单次触地飞溅粒子数
+ splashDesktop: 156,           // 电脑端单次触地飞溅粒子数
+
+ // --- 倒影与光环 ---
+ reflectRangeRatio: 4.2,       // 距离地面多少倍半径内开始显现星光湖面倒影
+ reflectMaxAlpha: 0.24         // 倒影最大透明度
+};
+
+let introState='WAITING';      // WAITING | BOUNCE_ONE | BOUNCE_TWO | TRANSITION | SPIRAL | IGNITION | REVEAL | FINISHED
+let introElapsed=0;            // 开场累计秒数（后台暂停时自动冻结）
+let revealHeight=-0.12;        // 圣诞树粒子逐层点亮高度（-0.12 -> 1.2）
+let introBoostY=0, introBoostStrength=0, introWaveY=-1; // 局部星光增强与顶到底闪耀波
+let crownReveal=0, floorReveal=0, giftsReveal=0, photosReveal=0;
+
+const introOverlay=$('introOverlay'), introCanvas=$('introCanvas'), introHint=$('introHint');
+const ic=introCanvas.getContext('2d');
+
+// 预缓存贴图
+let snowSprite=null, introGlowSprite=null, introSparkSprite=null, introHexSprite=null;
+// 连续旋转状态
+let snowRot=0, snowRotVel=0.45, snowTiltPhase=0;
+// 状态标记与采样累加器
+let introBounced1=false, introBounced2=false, introShattered=false;
+let uiShownTitle=false, uiShownMeta=false, uiShownBar=false;
+let trailSampleAcc=0, trailSparkAcc=0, convergeAcc=0;
+let lastSnowX=0, lastSnowY=0, lastSnowVx=0, lastSnowVy=0;
+let introAmbient=[], introTrails=[], introRings=[], introPool=[];
+
+// ==================== 1. 预缓存精致雪花与冰晶贴图 ====================
 function buildSnowflakeSprite(){
- const size=160,c=document.createElement('canvas');c.width=c.height=size;
- const g=c.getContext('2d');g.translate(size/2,size/2);
- const R=size*0.42;
- g.strokeStyle='#f2f6ff';g.lineCap='round';g.shadowColor='#b4d2ff';g.shadowBlur=16;
+ const size=180, c=document.createElement('canvas'); c.width=c.height=size;
+ const g=c.getContext('2d'); g.translate(size/2,size/2);
+ const R=size*0.43;
+
+ // 极淡冰蓝与银白色外围通透光晕
+ const bg=g.createRadialGradient(0,0,0,0,0,R*1.12);
+ bg.addColorStop(0,'rgba(255,253,255,0.65)');
+ bg.addColorStop(0.28,'rgba(218,236,255,0.28)');
+ bg.addColorStop(0.65,'rgba(196,184,242,0.08)');
+ bg.addColorStop(1,'rgba(180,210,255,0)');
+ g.fillStyle=bg; g.beginPath(); g.arc(0,0,R*1.12,0,TAU); g.fill();
+
+ // 六向完全对称的精细冰晶分支
+ g.lineCap='round'; g.lineJoin='round';
  for(let i=0;i<6;i++){
-  g.save();g.rotate(i*PI/3);
-  g.lineWidth=3.2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-R);g.stroke();
-  g.lineWidth=2.0;
-  for(const [f,len] of [[0.34,0.28],[0.58,0.24],[0.80,0.14]]){
-   const y=-R*f,b=R*len;
-   g.beginPath();g.moveTo(0,y);g.lineTo(-b*0.76,y-b*0.64);g.moveTo(0,y);g.lineTo(b*0.76,y-b*0.64);g.stroke();
+  g.save(); g.rotate(i*PI/3);
+  // 主枝柔光底层
+  g.strokeStyle='rgba(202,226,255,0.55)'; g.lineWidth=4.6;
+  g.beginPath(); g.moveTo(0,0); g.lineTo(0,-R); g.stroke();
+  // 主枝银白核心
+  g.strokeStyle='#fafcff'; g.lineWidth=2.4;
+  g.beginPath(); g.moveTo(0,0); g.lineTo(0,-R); g.stroke();
+
+  // 三层对称冰晶分叉 + 细微次级晶刺
+  const forks=[[0.30,0.24,1.9],[0.54,0.31,1.7],[0.76,0.18,1.35]];
+  for(const [f,len,lw] of forks){
+   const y=-R*f, b=R*len;
+   g.strokeStyle='rgba(236,246,255,0.92)'; g.lineWidth=lw;
+   g.beginPath();
+   g.moveTo(0,y); g.lineTo(-b*0.76,y-b*0.64);
+   g.moveTo(0,y); g.lineTo(b*0.76,y-b*0.64);
+   g.stroke();
+   // 中层分叉增加极细冰晶小枝
+   if(f===0.54){
+    const mx=b*0.42, my=y-b*0.35, sb=b*0.34;
+    g.lineWidth=1.05; g.strokeStyle='rgba(220,238,255,0.75)';
+    g.beginPath();
+    g.moveTo(-mx,my); g.lineTo(-mx-sb*0.3,my-sb*0.9);
+    g.moveTo(mx,my);  g.lineTo(mx+sb*0.3,my-sb*0.9);
+    g.stroke();
+   }
   }
+  // 枝尖微光菱晶
+  g.fillStyle='#ffffff';
+  g.beginPath(); g.moveTo(0,-R-3.2); g.lineTo(2.1,-R+1.2); g.lineTo(0,-R+4.2); g.lineTo(-2.1,-R+1.2); g.closePath(); g.fill();
   g.restore();
  }
- g.fillStyle='#ffffff';g.beginPath();g.arc(0,0,5.2,0,TAU);g.fill();
+
+ // 中心六角冰核与高亮星心
+ g.strokeStyle='rgba(235,244,255,0.85)'; g.lineWidth=1.4;
+ g.beginPath();
+ for(let i=0;i<6;i++){
+  const a=i*PI/3-PI/6, rr=R*0.17;
+  if(i===0)g.moveTo(cos(a)*rr,sin(a)*rr); else g.lineTo(cos(a)*rr,sin(a)*rr);
+ }
+ g.closePath(); g.stroke();
+ g.fillStyle='#ffffff'; g.beginPath(); g.arc(0,0,4.8,0,TAU); g.fill();
  return c;
 }
-// 生成多层流光冰霜涟漪，附带 36 颗随波扩散的边缘星尘
-function spawnIntroRing(x,y,maxR){
- const dots=[];
- for(let i=0;i<36;i++){
-  dots.push({
-   a:(i/36)*TAU+Math.random()*0.18,
-   rScale:0.55+Math.random()*0.52,
-   size:0.9+Math.random()*1.9,
-   phase:Math.random()*TAU,
-   col:pick(['#fffaff','#e8dcff','#cfe3ff','#ffffff'])
-  });
- }
- introRings.push({x,y,maxR,age:0,life:2.35,dots});
-}
-// 生成三层物理飞溅：高抛星雾 + 旋转菱形冰晶 + 中心缓升星尘
-function spawnIntroSplash(x,y,count){
- for(let i=0;i<count;i++){
-  const roll=Math.random();
-  if(roll<0.26){
-   // 缓慢上升飘散的银紫微光浮尘
-   introSparks.push({
-    x:x+(Math.random()-0.5)*36,
-    y:y+(Math.random()-0.5)*8,
-    vx:(Math.random()-0.5)*28,
-    vy:-25-Math.random()*65,
-    r:1.0+Math.random()*2.0,
-    age:0,
-    life:1.15+Math.random()*0.95,
-    grav:-12,
-    drag:0.985,
-    kind:'float',
-    phase:Math.random()*TAU,
-    col:pick(['#fffaff','#e6d8ff','#d2e6ff'])
-   });
-  }else if(roll<0.62){
-   // 旋转闪烁的菱形冰晶碎片（带抛物线重力与空气阻力）
-   const a=PI*(1.08+Math.random()*0.84);
-   const spd=110+Math.random()*270;
-   introSparks.push({
-    x:x+(Math.random()-0.5)*14,
-    y,
-    vx:cos(a)*spd,
-    vy:sin(a)*spd-55,
-    r:1.8+Math.random()*2.8,
-    age:0,
-    life:0.95+Math.random()*0.85,
-    grav:340,
-    drag:0.982,
-    kind:'crystal',
-    rot:Math.random()*TAU,
-    vrot:(Math.random()-0.5)*9,
-    phase:Math.random()*TAU,
-    col:pick(['#ffffff','#e8f1ff','#eadcff'])
-   });
-  }else{
-   // 细碎高抛星芒与星雾
-   const a=PI*(1.04+Math.random()*0.92);
-   const spd=75+Math.random()*230;
-   introSparks.push({
-    x:x+(Math.random()-0.5)*18,
-    y,
-    vx:cos(a)*spd,
-    vy:sin(a)*spd-35,
-    r:1.0+Math.random()*2.2,
-    age:0,
-    life:0.75+Math.random()*0.75,
-    grav:290,
-    drag:0.988,
-    kind:Math.random()<0.35?'spark':'dot',
-    phase:Math.random()*TAU,
-    col:pick(['#fffaff','#dcd0ff','#cfe3ff','#ffffff'])
-   });
+
+function ensureIntroSprites(){
+ if(!snowSprite)snowSprite=buildSnowflakeSprite();
+ if(!introGlowSprite)introGlowSprite=sprite(64,c=>{halo(c,0,0,1,'#dbeaff',0.75);dot(c,0,0,0.22,'#ffffff')});
+ if(!introSparkSprite)introSparkSprite=sprite(64,c=>{
+  halo(c,0,0,0.85,'#e6dcff',0.45);
+  spark(c,0,0,0.96,'#fffaff',0.84);
+  dot(c,0,0,0.12,'#ffffff');
+ });
+ if(!introHexSprite)introHexSprite=sprite(32,c=>{
+  c.beginPath();
+  for(let i=0;i<6;i++){
+   const a=i*PI/3, r=i%2===0?0.92:0.56;
+   if(i===0)c.moveTo(cos(a)*r,sin(a)*r);else c.lineTo(cos(a)*r,sin(a)*r);
+  }
+  c.closePath(); c.fillStyle='#f4f8ff'; c.fill();
+ });
+ if(!introPool.length){
+  for(let i=0;i<INTRO_CONFIG.poolSize;i++){
+   introPool.push({active:false,x:0,y:0,vx:0,vy:0,r:1,age:0,life:1,grav:0,drag:0,kind:0,rot:0,vrot:0,phase:0,col:'#ffffff',depth:1,floorY:9999,attract:false,tx:0,ty:0});
   }
  }
 }
-function drawIntroSnowflake(x,y,radius,rot,alpha){
- if(!snowSprite)snowSprite=buildSnowflakeSprite();
- ic.save();ic.translate(x,y);ic.rotate(rot);ic.globalAlpha=clamp(alpha);
- ic.drawImage(snowSprite,-radius,-radius,radius*2,radius*2);
- ic.restore();
-}
-function syncIntroSize(){
- if(!introCanvas)return;
- introCanvas.width=Math.round(W*D);introCanvas.height=Math.round(H*D);
- ic.setTransform(D,0,0,D,0,0);
- if(!introAmbient.length){
-  for(let i=0;i<28;i++)introAmbient.push({a:Math.random()*TAU,r:56+Math.random()*58,s:0.3+Math.random()*0.5,p:Math.random()*TAU});
+
+function allocParticle(){
+ for(let i=0;i<introPool.length;i++){
+  if(!introPool[i].active)return introPool[i];
  }
-}
-function finishIntro(){
- introState='FINISHED';
- revealHeight=1.2;crownReveal=1;floorReveal=1;giftsReveal=1;photosReveal=1;
- document.body.classList.remove('intro-active');
- if(introOverlay){
-  introOverlay.classList.add('done');
-  setTimeout(()=>{introTrails.length=0;introSparks.length=0;introRings.length=0;introAmbient.length=0;introOverlay.remove();},950);
+ // 若池满，回收最老的一颗
+ let oldest=introPool[0];
+ for(let i=1;i<introPool.length;i++){
+  if(introPool[i].age/introPool[i].life > oldest.age/oldest.life)oldest=introPool[i];
  }
+ return oldest;
 }
-function updateIntro(dt,now){
- if(introState==='FINISHED'||!introOverlay)return;
- if(introCanvas.width!==Math.round(W*D)||introCanvas.height!==Math.round(H*D))syncIntroSize();
- ic.clearRect(0,0,W,H);
- const s=S*zoom,cy=Y+S*.5,ct=cos(tilt),st=sin(tilt);
+
+// ==================== 2. 屏幕自适应落点与光环参数 ====================
+function getIntroGeometry(){
+ const s=S*zoom, cy=Y+S*.5, ct=cos(tilt), st=sin(tilt);
  const projBase=1/(1+.5*st/5);
  const floorY=cy+.5*s*ct*projBase+s*.013;
  const crownY=cy-(s/(1-.5*st/5))*.511*ct;
- const startX=X,startY=H*0.46;
- const hit1X=X-s*0.38,hit1Y=floorY;
- const hit2X=X+s*0.39,hit2Y=floorY;
- const t=introElapsed;
+ const startX=X, startY=H*0.46;
 
- if(introState==='WAITING'){
-  const breathe=1+0.06*sin(now*0.0026);
-  const floatY=startY+sin(now*0.0018)*7;
-  halo(ic,startX,floatY,115*breathe,'#b8d2ff',0.24);
-  for(const p of introAmbient){
-   const a=p.a+now*0.0003*p.s;
-   const px=startX+cos(a)*p.r,py=floatY+sin(a)*p.r*0.7;
-   ic.globalAlpha=0.25+0.45*abs(sin(now*0.002+p.p));
-   dot(ic,px,py,1.3,'#eaf2ff');
+ // 手机竖屏：落点保持在屏宽 28% / 72%，避免光环裁切；桌面横屏相对树身
+ const hit1X=portrait ? W*0.28 : max(W*0.16, X-s*0.36);
+ const hit2X=portrait ? W*0.72 : min(W*0.84, X+s*0.37);
+
+ // 动态计算安全光环最大半径（在保证手机端不被裁切的前提下略微放大，增强视觉张力）
+ const margin=portrait ? 10 : 20;
+ const ring1R=min(hit1X-margin, W-hit1X-margin, portrait ? W*0.265 : s*0.44, s*0.46);
+ const ring2R=min(hit2X-margin, W-hit2X-margin, portrait ? W*0.255 : s*0.42, s*0.44);
+
+ // 螺旋起点（放在右侧偏前，与第二次右侧落点无缝衔接）
+ const spiralStartAngle=angle+0.28;
+ const r0=INTRO_CONFIG.spiralBaseRadius;
+ const y3d0=0.5;
+ const x3d0=r0*cos(spiralStartAngle), z3d0=r0*sin(spiralStartAngle);
+ const depth0=z3d0*ct - y3d0*st;
+ const k0=s/(1-depth0/5);
+ const spStartX=X+x3d0*k0, spStartY=cy+(y3d0*ct+z3d0*st)*k0;
+
+ // 计算螺旋起点的 2D 屏幕切线方向，确保三次贝塞尔曲线无缝衔接
+ const eps=0.008;
+ const ang1=spiralStartAngle+eps*TAU*INTRO_CONFIG.spiralTurns;
+ const r1=r0*(1-eps), y3d1=0.5-eps*1.011;
+ const x3d1=r1*cos(ang1), z3d1=r1*sin(ang1);
+ const depth1=z3d1*ct - y3d1*st;
+ const k1=s/(1-depth1/5);
+ const spNextX=X+x3d1*k1, spNextY=cy+(y3d1*ct+z3d1*st)*k1;
+ const tLen=Math.hypot(spNextX-spStartX, spNextY-spStartY)||1;
+ const spTanX=(spNextX-spStartX)/tLen, spTanY=(spNextY-spStartY)/tLen;
+
+ return {
+  s, cy, ct, st, floorY, crownY, startX, startY,
+  hit1X, hit2X, ring1R, ring2R,
+  spiralStartAngle, spStartX, spStartY, spTanX, spTanY
+ };
+}
+
+function drawIntroSnowflake(x,y,r,rot,alpha=1,scaleX=1,glowBoost=0){
+ ensureIntroSprites();
+ ic.save();
+ ic.translate(x,y);
+ ic.globalAlpha=clamp(alpha);
+ ic.globalCompositeOperation='lighter';
+ if(glowBoost>0.01){
+  halo(ic,0,0,r*(2.2+glowBoost*1.4),'#e6dcff',0.42*glowBoost);
+  halo(ic,0,0,r*(1.1+glowBoost*0.6),'#ffffff',0.55*glowBoost);
+ }
+ ic.scale(scaleX,1);
+ ic.rotate(rot);
+ ic.drawImage(snowSprite,-r,-r,r*2,r*2);
+ ic.restore();
+}
+
+function drawLakeReflection(x,y,r,rot,floorY,alpha=1){
+ ensureIntroSprites();
+ const tipY=y+r*INTRO_CONFIG.snowflakeTipRatio;
+ const dist=max(0,floorY-tipY);
+ const maxDist=r*INTRO_CONFIG.reflectRangeRatio;
+ if(dist>=maxDist)return;
+ const prox=1-dist/maxDist;
+ const refAlpha=pow(prox,1.6)*INTRO_CONFIG.reflectMaxAlpha*alpha;
+ if(refAlpha<=0.005)return;
+ const refY=floorY+dist*0.28+r*0.22;
+ ic.save();
+ ic.globalCompositeOperation='lighter';
+ halo(ic,x,floorY,r*(1.6+prox*1.4),'#dbeaff',0.16*prox*prox*alpha,0.24);
+ ic.translate(x,refY);
+ ic.scale(1.05,-0.28);
+ ic.rotate(-rot);
+ ic.globalAlpha=refAlpha;
+ if('filter' in ic)ic.filter='blur(1.8px)';
+ ic.drawImage(snowSprite,-r,-r,r*2,r*2);
+ ic.restore();
+}
+
+// ==================== 3. 四层液态星光涟漪与冰霜印记 ====================
+function spawnIntroRing(x,y,maxR){
+ const specks=[];
+ const speckCount=portrait?46:72;
+ for(let i=0;i<speckCount;i++){
+  specks.push({
+   a:(i/speckCount)*TAU+Math.random()*0.18,
+   rOff:0.82+Math.random()*0.34,
+   size:0.95+Math.random()*2.0,
+   phase:Math.random()*TAU,
+   lift:Math.random()<0.48 ? (14+Math.random()*34) : 0,
+   col:pick(['#ffffff','#fffaff','#e8dcff','#bce4ff','#d6ecff'])
+  });
+ }
+ // 沿主涟漪波峰骑行闪烁的碎钻星芒
+ const crestSparks=[];
+ const csCount=portrait?8:14;
+ for(let i=0;i<csCount;i++){
+  crestSparks.push({
+   a:(i/csCount)*TAU+Math.random()*0.25,
+   rOff:0.94+Math.random()*0.14,
+   size:6+Math.random()*9,
+   phase:Math.random()*TAU
+  });
+ }
+ // 破碎星尘环的不规则断续弧段
+ const arcs=[];
+ for(let i=0;i<15;i++){
+  const start=Math.random()*TAU;
+  arcs.push({start, span:0.16+Math.random()*0.36, rMul:0.90+Math.random()*0.18});
+ }
+ introRings.push({
+  x,y,maxR,age:0,life:2.65,
+  waveSeed:Math.random()*TAU,
+  frostRot:Math.random()*PI/3,
+  specks,crestSparks,arcs
+ });
+}
+
+// ==================== 4. 对象池四类方向性冰晶喷泉飞溅 ====================
+// kind: 0=细碎冰晶(44%), 1=钻石碎片(22%), 2=高亮星芒(12%), 3=悬浮星尘(22%)
+function spawnIntroSplash(x,y,floorY,dirBias=0,attractToSnow=false){
+ ensureIntroSprites();
+ const count=portrait ? INTRO_CONFIG.splashMobile : INTRO_CONFIG.splashDesktop;
+ const spreadScale=portrait ? 0.76 : 1.12;
+
+ for(let i=0;i<count;i++){
+  const p=allocParticle();
+  const roll=Math.random();
+  p.active=true; p.age=0; p.floorY=floorY; p.attract=false;
+  p.phase=Math.random()*TAU;
+  p.depth=0.72+Math.random()*0.62;
+
+  if(roll<0.44){
+   // 第一种：细碎冰晶（44%），形成弧形水冠向两侧与高空快速溅射
+   const crownBurst=Math.random()<0.35;
+   const side=Math.random()<0.5?-1:1;
+   const horiz=(crownBurst ? (28+Math.random()*115) : (55+Math.random()*215))*side*spreadScale
+              + dirBias*(58+Math.random()*75)*spreadScale;
+   p.kind=0;
+   p.x=x+(Math.random()-0.5)*16;
+   p.y=y-Math.random()*4;
+   p.vx=horiz;
+   p.vy=-(crownBurst ? (165+Math.random()*185) : (90+Math.random()*160))*spreadScale;
+   p.r=(0.95+Math.random()*1.75)*p.depth;
+   p.life=0.75+Math.random()*0.68;
+   p.grav=345; p.drag=1.28;
+   p.col=pick(['#ffffff','#eef6ff','#d4ecff','#e6dcff']);
+  }else if(roll<0.66){
+   // 第二种：钻石碎片（22%），六角/菱形冰晶高抛翻滚反射星光
+   const a=PI*(1.10+Math.random()*0.80);
+   const spd=(110+Math.random()*205)*spreadScale;
+   p.kind=1;
+   p.x=x+(Math.random()-0.5)*18;
+   p.y=y-Math.random()*5;
+   p.vx=cos(a)*spd + dirBias*48*spreadScale;
+   p.vy=sin(a)*spd-48;
+   p.r=(2.6+Math.random()*3.1)*p.depth;
+   p.life=0.95+Math.random()*0.85;
+   p.grav=275; p.drag=1.08;
+   p.rot=Math.random()*TAU;
+   p.vrot=(Math.random()-0.5)*9.2;
+   p.col=pick(['#ffffff','#cceaff','#f0e4ff']);
+  }else if(roll<0.78){
+   // 第三种：高亮星芒（12%），绚丽的四角星光迸发
+   const a=PI*(1.14+Math.random()*0.72);
+   const spd=(75+Math.random()*165)*spreadScale;
+   p.kind=2;
+   p.x=x+(Math.random()-0.5)*22;
+   p.y=y-Math.random()*8;
+   p.vx=cos(a)*spd + dirBias*36*spreadScale;
+   p.vy=sin(a)*spd-36;
+   p.r=(2.4+Math.random()*2.8)*p.depth;
+   p.life=0.52+Math.random()*0.52;
+   p.grav=135; p.drag=1.65;
+   p.col='#fffaff';
+  }else{
+   // 第四种：悬浮星尘（22%），从光环中心轻柔升腾，第二次落地部分被雪花吸引入螺旋
+   p.kind=3;
+   p.x=x+(Math.random()-0.5)*56*spreadScale;
+   p.y=y+(Math.random()-0.5)*12;
+   p.vx=(Math.random()-0.5)*28 + dirBias*20;
+   p.vy=-(26+Math.random()*62);
+   p.r=(1.0+Math.random()*1.95)*p.depth;
+   p.life=1.35+Math.random()*1.15;
+   p.grav=-12; p.drag=0.9;
+   p.attract=attractToSnow && Math.random()<0.62;
+   p.col=pick(['#ffffff','#fffaff','#e2d4ff','#bde2ff']);
   }
-  ic.globalAlpha=1;
-  drawIntroSnowflake(startX,floatY,INTRO_CONFIG.snowflakeSize*breathe,now*0.00045,1);
-  return;
  }
-
- introElapsed+=dt;
- let fx=startX,fy=startY,fr=INTRO_CONFIG.snowflakeSize,fRot=t*3.8,fAlpha=1;
-
- // 第一阶段：0 ~ 1.5s 苏醒并沿抛物线飞向左下方地面完成第一次碰撞
- if(t<INTRO_CONFIG.tBounce1End){
-  introState='BOUNCE_ONE';
-  const p=clamp(t/INTRO_CONFIG.tBounce1End);
-  const e=p*p*(3-2*p);
-  fx=mix(startX,hit1X,e);
-  fy=mix(startY,hit1Y,e*e)-sin(p*PI)*s*INTRO_CONFIG.bounceHeight1;
-  fr=mix(INTRO_CONFIG.snowflakeSize,26,e);
-  fRot=t*4.8;
-  if(p>0.94&&!introBounced1){
-   introBounced1=true;
-   spawnIntroRing(hit1X,hit1Y,s*0.44);
-   spawnIntroSplash(hit1X,hit1Y,96);
-  }
-  introTrails.push({x:fx,y:fy,age:0,life:1.1});
-  for(let i=0;i<2;i++)introSparks.push({x:fx+(Math.random()-0.5)*14,y:fy+(Math.random()-0.5)*14,vx:(Math.random()-0.5)*22,vy:10+Math.random()*24,r:1+Math.random()*2.0,age:0,life:0.65,grav:24,drag:0.99,kind:Math.random()<0.22?'spark':'dot',phase:Math.random()*TAU,col:pick(['#fffaff','#ded4ff','#ffffff'])});
- }
- // 第二阶段：1.5 ~ 2.8s 第二次弹跳至右侧地面
- else if(t<INTRO_CONFIG.tBounce2End){
-  introState='BOUNCE_TWO';
-  const p=clamp((t-INTRO_CONFIG.tBounce1End)/(INTRO_CONFIG.tBounce2End-INTRO_CONFIG.tBounce1End));
-  fx=mix(hit1X,hit2X,p);
-  fy=mix(hit1Y,hit2Y,p)-sin(p*PI)*s*INTRO_CONFIG.bounceHeight2;
-  fr=26;fRot=t*6.6;
-  if(p>0.94&&!introBounced2){
-   introBounced2=true;
-   spawnIntroRing(hit2X,hit2Y,s*0.40);
-   spawnIntroSplash(hit2X,hit2Y,92);
-  }
-  introTrails.push({x:fx,y:fy,age:0,life:1.05});
-  for(let i=0;i<2;i++)introSparks.push({x:fx+(Math.random()-0.5)*12,y:fy+(Math.random()-0.5)*12,vx:(Math.random()-0.5)*24,vy:10+Math.random()*24,r:1+Math.random()*2.0,age:0,life:0.6,grav:24,drag:0.99,kind:Math.random()<0.22?'spark':'dot',phase:Math.random()*TAU,col:pick(['#fffaff','#cfe3ff','#ffffff'])});
- }
- // 第三阶段：2.8 ~ 6.5s 围绕原有圣诞树 3D 圆锥螺旋上升并由下至上逐层织出粒子
- else if(t<INTRO_CONFIG.tSpiralEnd){
-  introState='SPIRAL';
-  const p=clamp((t-INTRO_CONFIG.tBounce2End)/(INTRO_CONFIG.tSpiralEnd-INTRO_CONFIG.tBounce2End));
-  const ease=p<0.5?2*p*p:1-pow(-2*p+2,2)/2;
-  const ang=angle+ease*TAU*INTRO_CONFIG.spiralTurns;
-  const rad=0.39*(1-ease);
-  const y3d=0.5-ease*1.01;
-  const x3d=rad*cos(ang),z3d=rad*sin(ang);
-  const depth=z3d*ct-y3d*st;
-  const k=s/(1-depth/5);
-  fx=X+x3d*k;fy=cy+(y3d*ct+z3d*st)*k;
-  const depthBoost=clamp((depth+0.4)/0.8,0.62,1.38);
-  fr=mix(28,18,ease)*depthBoost;
-  fRot=t*8.5;
-  revealHeight=mix(0.0,1.06,ease);
-  floorReveal=clamp(ease*2.2);
-  halo(ic,fx,fy,fr*2.6,'#dfd4ff',0.28);
-  introTrails.push({x:fx,y:fy,age:0,life:1.35});
-  for(let i=0;i<3;i++)introSparks.push({x:fx+(Math.random()-0.5)*18,y:fy+(Math.random()-0.5)*12,vx:(Math.random()-0.5)*30,vy:-14-Math.random()*28,r:1+Math.random()*2.2,age:0,life:0.75,grav:18,drag:0.99,kind:Math.random()<0.25?'spark':'dot',phase:Math.random()*TAU,col:pick(['#fffaff','#dfd4ff','#d2e4ff','#ffffff'])});
- }
- // 第四阶段：6.5 ~ 7.5s 雪花化为树顶十字星芒
- else if(t<INTRO_CONFIG.tIgnitionEnd){
-  introState='IGNITION';
-  const p=clamp((t-INTRO_CONFIG.tSpiralEnd)/(INTRO_CONFIG.tIgnitionEnd-INTRO_CONFIG.tSpiralEnd));
-  fx=X;fy=crownY;
-  revealHeight=1.2;
-  crownReveal=clamp(p*1.45);
-  fAlpha=(1-p)*(1-p);
-  fr=mix(22,42,p);
-  fRot=t*mix(6.5,0.6,p);
-  const pulse=sin(p*PI);
-  halo(ic,X,crownY,mix(30,220,pulse),'#e8dcff',0.72*pulse);
-  halo(ic,X,crownY,s*0.65*pulse,'#ffffff',0.44*pulse,0.014);
- }
- // 第五阶段：7.5 ~ 8.5s 礼盒、12 张照片及界面文字依次柔和浮现
- else if(t<INTRO_CONFIG.tRevealEnd){
-  introState='REVEAL';
-  const p=clamp((t-INTRO_CONFIG.tIgnitionEnd)/(INTRO_CONFIG.tRevealEnd-INTRO_CONFIG.tIgnitionEnd));
-  revealHeight=1.2;crownReveal=1;floorReveal=1;
-  giftsReveal=clamp(p*1.6);
-  photosReveal=clamp((p-0.12)*1.3);
-  if(p>0.22)document.body.classList.remove('intro-active');
-  fAlpha=0;
- }
- else{
-  finishIntro();return;
- }
-
- // 使用光学叠加绘制地面流光冰霜涟漪、触地瞬闪与边缘碎钻星尘
+}
+// 绘制四层带三维透视、冰霜印记与连续水波扰动的液态星光涟漪
+function drawLakeRings(dt){
  ic.save();
  ic.globalCompositeOperation='lighter';
  for(let i=introRings.length-1;i>=0;i--){
-  const r=introRings[i];r.age+=dt;
+  const r=introRings[i]; r.age+=dt;
   if(r.age>=r.life){introRings.splice(i,1);continue}
-  const p=r.age/r.life;
-  const easeOut=1-pow(1-p,2.6);
-  const fade=pow(1-p,1.45);
-  const curR=r.maxR*(0.12+0.88*easeOut);
+  const age=r.age;
 
-  // 1) 触地瞬间柔和星芒闪耀与细长水平光束
-  if(r.age<0.42){
-   const flash=sin((r.age/0.42)*PI);
-   halo(ic,r.x,r.y,r.maxR*0.42*flash,'#e6dcff',0.68*flash,0.34);
-   halo(ic,r.x,r.y,r.maxR*0.85*flash,'#ffffff',0.52*flash,0.025);
-   ic.globalAlpha=0.88*flash;
-   spark(ic,r.x,r.y,18+24*flash,'#fffaff',0.85);
+  // 0. 湖面局部液态星光微光（柔和托起整个涟漪，无生硬边界）
+  if(age<1.9){
+   const poolFade=sin(clamp(age/1.9)*PI)*pow(1-age/1.9,0.55);
+   halo(ic,r.x,r.y,r.maxR*(0.65+0.45*clamp(age/1.2)),'#b9d8ff',0.24*poolFade,0.26);
+   halo(ic,r.x,r.y,r.maxR*0.42,'#e8dcff',0.22*poolFade,0.24);
+  }
+
+  // 1. 触地瞬间的电影级星芒绽放 + 柔和垂直星光柱（0 ~ 0.44s）
+  if(age<0.44){
+   const fp=age/0.44;
+   const flash=sin(clamp(fp*1.35)*PI)*pow(1-fp,0.55);
+   // 局部柔光核心
+   halo(ic,r.x,r.y,r.maxR*0.48*(0.5+0.5*fp),'#dcebff',0.72*flash,0.30);
+   // 宽幅双层电影感水平星芒（淡紫蓝外光 + 纯白核心丝线）
+   halo(ic,r.x,r.y,r.maxR*(1.15+0.55*fp),'#c8dcff',0.54*flash,0.014);
+   halo(ic,r.x,r.y,r.maxR*(0.72+0.32*fp),'#ffffff',0.86*flash,0.008);
+   // 极细柔和上升冰晶光柱（极光质感，轻盈不刺眼）
+   const pillarH=r.maxR*(0.55+0.65*(1-pow(1-fp,2.2)));
+   const pg=ic.createLinearGradient(r.x,r.y,r.x,r.y-pillarH);
+   pg.addColorStop(0,`rgba(255,252,255,${(0.52*flash).toFixed(3)})`);
+   pg.addColorStop(0.35,`rgba(196,226,255,${(0.24*flash).toFixed(3)})`);
+   pg.addColorStop(1,'rgba(196,216,255,0)');
+   ic.fillStyle=pg;
+   ic.beginPath();
+   ic.moveTo(r.x-10*flash,r.y);
+   ic.quadraticCurveTo(r.x-2.5,r.y-pillarH*0.5,r.x,r.y-pillarH);
+   ic.quadraticCurveTo(r.x+2.5,r.y-pillarH*0.5,r.x+10*flash,r.y);
+   ic.closePath(); ic.fill();
+   // 落点十字星芒与高亮冰核
+   const spSz=(34+22*fp)*flash;
+   ic.globalAlpha=0.95*flash;
+   ic.drawImage(introSparkSprite,r.x-spSz,r.y-spSz,spSz*2,spSz*2);
+   dot(ic,r.x,r.y,4.2*flash,'#ffffff');
    ic.globalAlpha=1;
   }
 
-  // 2) 液态星光盘（中心渐空、外缘高亮的银白+冰蓝+淡紫光带）
   ic.save();
   ic.translate(r.x,r.y);
   ic.scale(1,0.26);
-  const disc=ic.createRadialGradient(0,0,curR*0.18,0,0,curR*1.08);
-  disc.addColorStop(0,'rgba(215,205,255,0)');
-  disc.addColorStop(0.45,`rgba(198,184,239,${(0.18*fade).toFixed(3)})`);
-  disc.addColorStop(0.74,`rgba(216,234,255,${(0.48*fade).toFixed(3)})`);
-  disc.addColorStop(0.88,`rgba(255,252,255,${(0.65*fade).toFixed(3)})`);
-  disc.addColorStop(1,'rgba(198,184,239,0)');
-  ic.fillStyle=disc;
-  ic.beginPath();ic.arc(0,0,curR*1.08,0,TAU);ic.fill();
 
-  // 3) 3 道错峰扩散的双层发光涟漪环（柔光底层 + 锐利星丝）
-  const waves=[
-   {delay:0.0,  scale:1.00, glowW:9.5, coreW:2.4, col:'255,250,255', gCol:'196,220,255'},
-   {delay:0.09, scale:0.78, glowW:7.0, coreW:1.8, col:'232,222,255', gCol:'198,184,239'},
-   {delay:0.20, scale:0.56, glowW:5.0, coreW:1.3, col:'214,236,255', gCol:'180,208,255'}
-  ];
-  for(const w of waves){
-   const wp=clamp((p-w.delay)/(1-w.delay));
-   if(wp<=0)continue;
-   const wr=r.maxR*w.scale*(0.08+0.92*(1-pow(1-wp,2.4)));
-   const wf=pow(1-wp,1.35);
-   ic.beginPath();ic.arc(0,0,wr,0,TAU);
-   ic.strokeStyle=`rgba(${w.gCol},${(0.42*wf).toFixed(3)})`;
-   ic.lineWidth=w.glowW;
-   ic.stroke();
-   ic.strokeStyle=`rgba(${w.col},${(0.92*wf).toFixed(3)})`;
-   ic.lineWidth=w.coreW;
-   ic.stroke();
+  // ---- 透视六角冰霜星阵印记（0 ~ 0.95s，随冲击波展开并化作微光消散）----
+  if(age<0.95){
+   const mp=age/0.95;
+   const mRad=r.maxR*(0.14+0.58*(1-pow(1-mp,2.6)));
+   const mFade=pow(1-mp,1.45)*smoothstepJS(0,0.08,mp);
+   ic.save();
+   ic.rotate(r.frostRot+age*0.22);
+   ic.strokeStyle=`rgba(232,244,255,${(0.58*mFade).toFixed(3)})`;
+   ic.lineWidth=1.8*(1-0.4*mp);
+   for(let k=0;k<6;k++){
+    const a=k*PI/3;
+    const ex=cos(a)*mRad, ey=sin(a)*mRad;
+    ic.beginPath(); ic.moveTo(0,0); ic.lineTo(ex,ey); ic.stroke();
+    // 枝干两侧霜晶短分叉
+    const midX=ex*0.62, midY=ey*0.62, fLen=mRad*0.24;
+    ic.beginPath();
+    ic.moveTo(midX,midY); ic.lineTo(midX+cos(a+0.58)*fLen, midY+sin(a+0.58)*fLen);
+    ic.moveTo(midX,midY); ic.lineTo(midX+cos(a-0.58)*fLen, midY+sin(a-0.58)*fLen);
+    ic.stroke();
+   }
+   ic.restore();
   }
 
-  // 4) 沿扩散波纹闪烁漫延的碎钻星尘
-  for(const d of r.dots){
-   const dr=curR*d.rScale;
-   const twinkleDot=0.35+0.65*abs(sin(r.age*7.5+d.phase));
-   ic.globalAlpha=fade*twinkleDot*0.92;
-   dot(ic,cos(d.a)*dr,sin(d.a)*dr,d.size*(0.7+0.5*fade),d.col);
+  // ---- 第一层：核心冲击光环（0 ~ 0.95s，高亮液态波峰 + 内部极光晕带）----
+  if(age<0.95){
+   const p1=age/0.95;
+   const rad1=r.maxR*0.96*(0.06+0.94*(1-pow(1-p1,3.1)));
+   const fade1=pow(1-p1,1.25);
+   const g1=ic.createRadialGradient(0,0,rad1*0.48,0,0,rad1*1.12);
+   g1.addColorStop(0,'rgba(255,252,255,0)');
+   g1.addColorStop(0.66,`rgba(196,226,255,${(0.32*fade1).toFixed(3)})`);
+   g1.addColorStop(0.88,`rgba(255,255,255,${(0.72*fade1).toFixed(3)})`);
+   g1.addColorStop(1,'rgba(216,232,255,0)');
+   ic.fillStyle=g1; ic.beginPath(); ic.arc(0,0,rad1*1.12,0,TAU); ic.fill();
+
+   // 分前半圈（更亮更宽）与后半圈（更暗更细）呈现三维透视
+   for(const front of [false,true]){
+    ic.beginPath();
+    const aStart=front?0:PI, aEnd=front?PI:TAU;
+    for(let s=0;s<=40;s++){
+     const a=mix(aStart,aEnd,s/40);
+     const wob=1+0.018*sin(a*5+r.waveSeed+age*4.6);
+     const px=cos(a)*rad1*wob, py=sin(a)*rad1*wob;
+     if(s===0)ic.moveTo(px,py); else ic.lineTo(px,py);
+    }
+    ic.strokeStyle=`rgba(255,254,255,${((front?0.98:0.52)*fade1).toFixed(3)})`;
+    ic.lineWidth=(front?3.6:1.8)*(1-0.42*p1);
+    ic.stroke();
+   }
+  }
+
+  // ---- 第二层：双峰冰蓝液态涟漪（延迟 0.08s，持续 1.65s，主波+次波水纹）----
+  if(age>0.08 && age<1.73){
+   const p2=(age-0.08)/1.65;
+   const rad2=r.maxR*1.08*(0.08+0.92*(1-pow(1-p2,2.25)));
+   const fade2=pow(1-p2,1.18)*smoothstepJS(0,0.10,p2);
+   for(const sub of [1.0, 0.78]){
+    const rr=rad2*sub;
+    const subA=sub===1.0 ? 1.0 : 0.62;
+    for(const front of [false,true]){
+     ic.beginPath();
+     const aStart=front?0:PI, aEnd=front?PI:TAU;
+     for(let s=0;s<=44;s++){
+      const a=mix(aStart,aEnd,s/44);
+      const wave=1 + 0.028*sin(a*4+r.waveSeed-age*3.4) + 0.015*sin(a*7-r.waveSeed+age*2.6);
+      const px=cos(a)*rr*wave, py=sin(a)*rr*wave;
+      if(s===0)ic.moveTo(px,py); else ic.lineTo(px,py);
+     }
+     ic.strokeStyle=`rgba(174,218,255,${((front?0.44:0.22)*fade2*subA).toFixed(3)})`;
+     ic.lineWidth=(front?13:7)*(1-0.64*p2)*subA;
+     ic.stroke();
+     ic.strokeStyle=`rgba(234,246,255,${((front?0.88:0.44)*fade2*subA).toFixed(3)})`;
+     ic.lineWidth=(front?2.5:1.3)*(1-0.52*p2)*subA;
+     ic.stroke();
+    }
+   }
+   // 沿主波峰闪耀的碎钻十字星芒
+   for(const cs of r.crestSparks){
+    const frontFactor=sin(cs.a)>0 ? 1.0 : 0.45;
+    const tw=0.25+0.75*abs(sin(age*8.5+cs.phase));
+    const sx=cos(cs.a)*rad2*cs.rOff, sy=sin(cs.a)*rad2*cs.rOff;
+    const sz=cs.size*(0.55+0.65*fade2);
+    ic.save();
+    ic.translate(sx,sy);
+    ic.scale(1,1/0.26); // 还原星芒纵横比，避免被椭圆压扁
+    ic.globalAlpha=fade2*tw*frontFactor*0.92;
+    ic.drawImage(introSparkSprite,-sz,-sz,sz*2,sz*2);
+    ic.restore();
+   }
+  }
+
+  // ---- 第三层：破碎星尘光环（延迟 0.19s，持续 2.25s，断续弧段 + 碎钻星尘飘散）----
+  if(age>0.19 && age<2.44){
+   const p3=(age-0.19)/2.25;
+   const rad3=r.maxR*1.18*(0.16+0.84*(1-pow(1-p3,1.85)));
+   const fade3=pow(1-p3,1.25)*smoothstepJS(0,0.12,p3);
+
+   for(const arc of r.arcs){
+    const frontFactor=sin(arc.start+arc.span*0.5)>0 ? 1.0 : 0.48;
+    const ar=rad3*arc.rMul;
+    ic.beginPath();
+    for(let s=0;s<=14;s++){
+     const a=arc.start+arc.span*(s/14);
+     const w=1+0.022*sin(a*6+r.waveSeed+age*2.2);
+     const px=cos(a)*ar*w, py=sin(a)*ar*w;
+     if(s===0)ic.moveTo(px,py); else ic.lineTo(px,py);
+    }
+    ic.strokeStyle=`rgba(232,222,255,${(0.68*fade3*frontFactor).toFixed(3)})`;
+    ic.lineWidth=(1.9*frontFactor)*(1-0.48*p3);
+    ic.stroke();
+   }
+
+   for(const sp of r.specks){
+    const sr=rad3*sp.rOff;
+    const frontFactor=sin(sp.a)>0 ? 1.0 : 0.52;
+    const tw=0.32+0.68*abs(sin(age*7.2+sp.phase));
+    const liftY=sp.lift ? -sp.lift*pow(p3,1.1)/0.26 : 0;
+    ic.globalAlpha=fade3*tw*frontFactor*0.96;
+    dot(ic,cos(sp.a)*sr,sin(sp.a)*sr+liftY,sp.size*(0.7+0.48*fade3),sp.col);
+   }
+  }
+
+  // ---- 第四层：外围星雾冲击涟漪（0.05s ~ 1.35s，轻盈快扩，增强空间气场）----
+  if(age>0.05 && age<1.35){
+   const p4=(age-0.05)/1.30;
+   const rad4=r.maxR*1.32*(0.15+0.85*(1-pow(1-p4,2.8)));
+   const fade4=pow(1-p4,1.6)*smoothstepJS(0,0.10,p4);
+   ic.beginPath();
+   ic.arc(0,0,rad4,0,TAU);
+   ic.strokeStyle=`rgba(214,202,255,${(0.36*fade4).toFixed(3)})`;
+   ic.lineWidth=3.2*(1-0.7*p4);
+   ic.stroke();
   }
   ic.restore();
  }
+ ic.restore();
+}
 
- // 绘制多股银白与淡紫色弧形星光拖尾
+function smoothstepJS(e0,e1,x){
+ const t=clamp((x-e0)/(e1-e0));
+ return t*t*(3-2*t);
+}
+
+// ==================== 5. 流光彗星拖尾（法线波动 + 渐细消散） ====================
+function sampleTrail(x,y,vx,vy,dt,speed){
+ trailSampleAcc+=dt;
+ const lastPt=introTrails[introTrails.length-1];
+ const dist=lastPt ? Math.hypot(x-lastPt.x,y-lastPt.y) : 999;
+ if(trailSampleAcc>=INTRO_CONFIG.trailSampleDt && dist>=INTRO_CONFIG.trailMinDist){
+  trailSampleAcc=0;
+  // 速度越快拖尾越长，速度越慢自然收短
+  const life=clamp(0.42 + speed/1150, 0.42, 1.12);
+  introTrails.push({x,y,vx,vy,age:0,life});
+  if(introTrails.length>INTRO_CONFIG.trailMaxPoints)introTrails.shift();
+ }
+}
+
+function drawCometTrail(dt){
  for(let i=introTrails.length-1;i>=0;i--){
   introTrails[i].age+=dt;
   if(introTrails[i].age>=introTrails[i].life)introTrails.splice(i,1);
  }
- if(introTrails.length>2){
-  for(const [offset,lw,col] of [[-5,0.8,'rgba(198,184,239,0.22)'],[-2.2,1.1,'rgba(217,227,255,0.38)'],[0,2.0,'rgba(255,250,255,0.78)'],[2.2,1.1,'rgba(217,227,255,0.38)'],[5,0.8,'rgba(198,184,239,0.22)']]){
+ if(introTrails.length<3)return;
+
+ ic.save();
+ ic.globalCompositeOperation='lighter';
+ ic.lineCap='round';
+
+ // 3 股沿法线微幅波动缠绕的银白/淡紫/冰蓝流光丝带（绝非平行实线）
+ const strands=[
+  {amp:0.0,  freq:0,   phase:0,   baseW:2.6, col:'255,252,255', alpha:0.86},
+  {amp:4.2,  freq:5.5, phase:0.4, baseW:1.5, col:'214,234,255', alpha:0.54},
+  {amp:-4.6, freq:4.8, phase:2.5, baseW:1.3, col:'206,192,248', alpha:0.46}
+ ];
+
+ for(const st of strands){
+  for(let i=1;i<introTrails.length;i++){
+   const a=introTrails[i-1], b=introTrails[i];
+   const lifeFrac=clamp(1-b.age/b.life);
+   const idxFrac=i/(introTrails.length-1); // 0=尾端, 1=雪花处
+   const fade=pow(lifeFrac,1.45)*pow(idxFrac,1.25);
+   if(fade<=0.015)continue;
+
+   // 计算运动法线，使光丝自然收束于雪花并微幅舒展
+   const dx=b.x-a.x, dy=b.y-a.y;
+   const len=Math.hypot(dx,dy)||1;
+   const nx=-dy/len, ny=dx/len;
+   const spread=(1-idxFrac)*st.amp*sin(b.age*st.freq+st.phase+idxFrac*5.2);
+   const spreadPrev=(1-(i-1)/(introTrails.length-1))*st.amp*sin(a.age*st.freq+st.phase+((i-1)/(introTrails.length-1))*5.2);
+
    ic.beginPath();
-   for(let i=0;i<introTrails.length;i++){
-    const pt=introTrails[i];
-    if(i===0)ic.moveTo(pt.x+offset,pt.y+offset*0.5);
-    else ic.lineTo(pt.x+offset,pt.y+offset*0.5);
-   }
-   ic.strokeStyle=col;
-   ic.lineWidth=lw;
+   ic.moveTo(a.x+nx*spreadPrev, a.y+ny*spreadPrev);
+   ic.lineTo(b.x+nx*spread, b.y+ny*spread);
+   ic.strokeStyle=`rgba(${st.col},${(fade*st.alpha).toFixed(3)})`;
+   ic.lineWidth=max(0.35, st.baseW*fade);
    ic.stroke();
   }
  }
+ ic.restore();
+}
 
- // 绘制三层冰晶飞溅（菱形冰晶碎片 + 十字星芒 + 浮尘）
- for(let i=introSparks.length-1;i>=0;i--){
-  const sp=introSparks[i];sp.age+=dt;
-  if(sp.age>=sp.life){introSparks.splice(i,1);continue}
-  const drag=sp.drag||0.99;
-  sp.vx*=drag;
-  sp.vy=sp.vy*drag+sp.grav*dt;
+// ==================== 6. 更新与绘制对象池粒子 ====================
+function updateAndDrawPool(dt,snowX,snowY,attractActive){
+ ic.save();
+ ic.globalCompositeOperation='lighter';
+ for(let i=0;i<introPool.length;i++){
+  const sp=introPool[i];
+  if(!sp.active)continue;
+  sp.age+=dt;
+  if(sp.age>=sp.life){sp.active=false;continue}
+
+  // 与 dt 相关的指数空气阻力，帧率无关
+  const damp=exp(-sp.drag*dt);
+  sp.vx*=damp;
+  sp.vy=sp.vy*damp + sp.grav*dt;
+
+  // 第二次触地后的悬浮星尘被雪花吸引并汇入螺旋
+  if(sp.attract && attractActive){
+   const dx=snowX-sp.x, dy=snowY-sp.y;
+   const dist=Math.hypot(dx,dy)+12;
+   sp.vx+=(dx/dist)*260*dt;
+   sp.vy+=(dy/dist)*260*dt;
+  }
+  // 向树身汇聚的临时星尘
+  if(sp.kind===4){
+   sp.vx+=(sp.tx-sp.x)*3.4*dt;
+   sp.vy+=(sp.ty-sp.y)*3.4*dt;
+  }
+  if(sp.kind===3)sp.x+=sin(sp.age*4.2+sp.phase)*14*dt;
+
   sp.x+=sp.vx*dt;
   sp.y+=sp.vy*dt;
-  if(sp.kind==='float')sp.x+=sin(sp.age*4.5+sp.phase)*16*dt;
-  const lifeFade=pow(1-sp.age/sp.life,1.2);
-  const glint=0.55+0.45*sin(sp.age*14+(sp.phase||0));
-  ic.globalAlpha=lifeFade*glint;
-  if(sp.kind==='crystal'){
-   sp.rot+=(sp.vrot||0)*dt;
-   const sz=sp.r*(0.65+0.45*lifeFade);
-   ic.save();ic.translate(sp.x,sp.y);ic.rotate(sp.rot);
-   ic.fillStyle=sp.col||'#ffffff';
-   ic.beginPath();
-   ic.moveTo(0,-sz*1.35);ic.lineTo(sz*0.72,0);ic.lineTo(0,sz*1.35);ic.lineTo(-sz*0.72,0);
-   ic.closePath();ic.fill();
+
+  // 冰晶与碎片落回地面即自然消散，禁止穿透地面继续下坠
+  if((sp.kind===0||sp.kind===1) && sp.vy>0 && sp.y>=sp.floorY){
+   sp.y=sp.floorY;
+   sp.vy=0;
+   sp.vx*=0.65;
+   sp.age=max(sp.age,sp.life*0.86);
+  }
+
+  const prog=sp.age/sp.life;
+  const fade=pow(1-prog,1.25)*smoothstepJS(0,0.08,prog);
+  const glint=0.55+0.45*sin(sp.age*13+sp.phase);
+  const alpha=fade*glint*(sp.kind===3?0.72:0.95);
+  if(alpha<=0.01)continue;
+
+  ic.globalAlpha=alpha;
+  if(sp.kind===1){
+   // 翻滚钻石碎片（六角/菱形冰晶）
+   sp.rot+=sp.vrot*dt;
+   const sz=sp.r*(0.6+0.5*fade);
+   const flip=0.35+0.65*abs(cos(sp.rot*1.3));
+   ic.save(); ic.translate(sp.x,sp.y); ic.rotate(sp.rot); ic.scale(flip,1);
+   ic.drawImage(introHexSprite,-sz,-sz,sz*2,sz*2);
    ic.restore();
-  }else if(sp.kind==='spark'||sp.spark){
-   spark(ic,sp.x,sp.y,sp.r*2.8,sp.col||'#fffaff',0.88);
+  }else if(sp.kind===2){
+   const sz=sp.r*(2.2+1.2*fade);
+   ic.drawImage(introSparkSprite,sp.x-sz,sp.y-sz,sz*2,sz*2);
   }else{
-   dot(ic,sp.x,sp.y,sp.r,sp.col||'#eef4ff');
+   dot(ic,sp.x,sp.y,sp.r*(0.7+0.35*fade),sp.col);
   }
  }
  ic.restore();
- ic.globalAlpha=1;
-
- if(fAlpha>0.01)drawIntroSnowflake(fx,fy,fr,fRot,fAlpha);
 }
 
+// 发射树顶雪花解体碎裂星尘（由六角末端碎裂并被中心吸引汇聚）
+function spawnCrownShatter(cx,cy,radius){
+ ensureIntroSprites();
+ for(let branch=0;branch<6;branch++){
+  const baseA=snowRot+branch*PI/3;
+  for(let step=1;step<=7;step++){
+   const p=allocParticle();
+   const r=radius*(step/7);
+   p.active=true; p.age=0; p.life=0.68+Math.random()*0.28;
+   p.x=cx+cos(baseA)*r; p.y=cy+sin(baseA)*r;
+   // 先轻微向外扩散，再由 kind=4 吸引回树顶中心
+   p.vx=cos(baseA)*(28+step*8)+(Math.random()-0.5)*16;
+   p.vy=sin(baseA)*(28+step*8)+(Math.random()-0.5)*16;
+   p.tx=cx; p.ty=cy;
+   p.grav=0; p.drag=2.2; p.kind=4;
+   p.r=1.1+Math.random()*1.8;
+   p.phase=Math.random()*TAU;
+   p.col=pick(['#ffffff','#f0e6ff','#d8ecff']);
+   p.floorY=9999; p.attract=false;
+  }
+ }
+}
+
+function syncIntroSize(){
+ if(!introCanvas)return;
+ introCanvas.width=Math.round(W*D); introCanvas.height=Math.round(H*D);
+ ic.setTransform(D,0,0,D,0,0);
+ if(!introAmbient.length){
+  for(let i=0;i<26;i++)introAmbient.push({a:Math.random()*TAU,r:54+Math.random()*62,s:0.28+Math.random()*0.52,p:Math.random()*TAU});
+ }
+}
+
+function revealUIElement(id){
+ const el=$(id);
+ if(el)el.classList.remove('intro-ui-hidden');
+}
+
+function finishIntro(){
+ introState='FINISHED';
+ revealHeight=1.2; introBoostY=0; introBoostStrength=0; introWaveY=-1;
+ crownReveal=1; floorReveal=1; giftsReveal=1; photosReveal=1;
+ ['title','yearMark','dateMark','bar','tools','tip'].forEach(revealUIElement);
+ if(introOverlay){
+  introOverlay.classList.add('done');
+  setTimeout(()=>{
+   introTrails.length=0; introRings.length=0; introAmbient.length=0; introPool.length=0;
+   snowSprite=null; introGlowSprite=null; introSparkSprite=null; introHexSprite=null;
+   if(introOverlay&&introOverlay.parentNode)introOverlay.remove();
+  },950);
+ }
+}
+
+// ==================== 7. 主开场状态机更新 ====================
+function updateIntro(dt,now){
+ if(introState==='FINISHED'||!introOverlay)return;
+ if(introCanvas.width!==Math.round(W*D)||introCanvas.height!==Math.round(H*D))syncIntroSize();
+ ensureIntroSprites();
+ ic.clearRect(0,0,W,H);
+
+ const g=getIntroGeometry();
+ const C=INTRO_CONFIG;
+ const contactOffset=C.snowflakeBounceSize*C.snowflakeTipRatio;
+ const hit1Y=g.floorY-contactOffset;
+ const hit2Y=g.floorY-contactOffset;
+
+ // ---- WAITING：等待用户点击 ----
+ if(introState==='WAITING'){
+  snowRotVel=mix(snowRotVel,0.42,1-exp(-dt*4));
+  snowRot+=snowRotVel*dt;
+  const breathe=1+0.055*sin(now*0.0024);
+  const floatY=g.startY+sin(now*0.0017)*7;
+  halo(ic,g.startX,floatY,112*breathe,'#b8d4ff',0.22);
+  for(const p of introAmbient){
+   const a=p.a+now*0.00028*p.s;
+   const px=g.startX+cos(a)*p.r, py=floatY+sin(a)*p.r*0.72;
+   ic.globalAlpha=0.22+0.44*abs(sin(now*0.002+p.p));
+   dot(ic,px,py,1.25,'#eaf2ff');
+  }
+  ic.globalAlpha=1;
+  drawIntroSnowflake(g.startX,floatY,C.snowflakeWaitSize*breathe,snowRot,1,1,0.12*sin(now*0.0024));
+  lastSnowX=g.startX; lastSnowY=floatY;
+  return;
+ }
+
+ introElapsed+=dt;
+ const t=introElapsed;
+ let fx=lastSnowX, fy=lastSnowY, fr=C.snowflakeBounceSize, fAlpha=1, scaleX=1, glowBoost=0;
+ let targetRotVel=3.2;
+ let emitTrail=true, attractDust=false;
+
+ // 默认重置每帧特效，按阶段赋值
+ introBoostStrength=0;
+ introWaveY=-1;
+
+ // ---- 阶段 2：苏醒 + 第一次重力抛物线落地（0 ~ tPause1End）----
+ if(t<C.tPause1End){
+  introState='BOUNCE_ONE';
+  const wakeY=g.startY-g.s*C.wakeLift;
+  if(t<C.tWakeEnd){
+   // 苏醒微抬与轻微缩放呼吸
+   const p=t/C.tWakeEnd;
+   const e=1-pow(1-p,2.4);
+   fx=g.startX;
+   fy=mix(g.startY,wakeY,e);
+   fr=C.snowflakeWaitSize*(1-0.08*sin(p*PI)+0.06*e);
+   glowBoost=0.55*sin(p*PI);
+   targetRotVel=2.4;
+   emitTrail=false;
+  }else if(t<C.tHit1){
+   // 真实重力抛物线向左下方加速下落
+   const p=(t-C.tWakeEnd)/(C.tHit1-C.tWakeEnd);
+   const apexOffset=g.s*C.bounce1Peak;
+   fx=mix(g.startX,g.hit1X,p);
+   // 二次重力曲线：初段微抬，末段加速落向 hit1Y
+   fy=mix(wakeY,hit1Y,p*p) - sin(p*PI)*apexOffset*(1-p*0.45);
+   fr=mix(C.snowflakeWaitSize*1.02,C.snowflakeBounceSize,smoothstepJS(0,0.85,p));
+   targetRotVel=mix(2.6,5.8,p);
+   drawLakeReflection(fx,fy,fr,snowRot,g.floorY,1);
+  }else{
+   // 精确触地瞬间 + 约 60ms 停顿感
+   fx=g.hit1X; fy=hit1Y; fr=C.snowflakeBounceSize;
+   glowBoost=0.95;
+   targetRotVel=1.8;
+   emitTrail=false;
+   drawLakeReflection(fx,fy,fr,snowRot,g.floorY,1);
+  }
+  // 低帧率/跳帧保障：只要到达或跨过 tHit1 立即精确触发一次
+  if(!introBounced1 && t>=C.tHit1){
+   introBounced1=true;
+   spawnIntroRing(g.hit1X,g.floorY,g.ring1R);
+   spawnIntroSplash(g.hit1X,g.floorY,g.floorY,-1,false);
+  }
+ }
+ // ---- 阶段 3：第二次重力弹跳至右侧地面（tPause1End ~ tPause2End）----
+ else if(t<C.tPause2End){
+  introState='BOUNCE_TWO';
+  if(!introBounced1){
+   introBounced1=true;
+   spawnIntroRing(g.hit1X,g.floorY,g.ring1R);
+   spawnIntroSplash(g.hit1X,g.floorY,g.floorY,-1,false);
+  }
+  if(t<C.tHit2){
+   const p=(t-C.tPause1End)/(C.tHit2-C.tPause1End);
+   // 物理抛物线：4*p*(1-p) 在最高点自然减速、触地前自然加速
+   fx=mix(g.hit1X,g.hit2X,p);
+   fy=mix(hit1Y,hit2Y,p) - 4*p*(1-p)*g.s*C.bounce2Peak;
+   fr=C.snowflakeBounceSize;
+   targetRotVel=5.6;
+   drawLakeReflection(fx,fy,fr,snowRot,g.floorY,1);
+  }else{
+   fx=g.hit2X; fy=hit2Y; fr=C.snowflakeBounceSize;
+   glowBoost=0.95;
+   targetRotVel=2.2;
+   emitTrail=false;
+   drawLakeReflection(fx,fy,fr,snowRot,g.floorY,1);
+  }
+  if(!introBounced2 && t>=C.tHit2){
+   introBounced2=true;
+   spawnIntroRing(g.hit2X,g.floorY,g.ring2R);
+   spawnIntroSplash(g.hit2X,g.floorY,g.floorY,1,true);
+  }
+ }
+ // ---- 阶段 4A：第二次触地 -> 螺旋入口三次贝塞尔平滑衔接（0.48s）----
+ else if(t<C.tTransEnd){
+  introState='TRANSITION';
+  if(!introBounced2){
+   introBounced2=true;
+   spawnIntroRing(g.hit2X,g.floorY,g.ring2R);
+   spawnIntroSplash(g.hit2X,g.floorY,g.floorY,1,true);
+  }
+  const p=clamp((t-C.tPause2End)/(C.tTransEnd-C.tPause2End));
+  const e=p*p*(3-2*p);
+  // 起点 P0、终点 P3（螺旋精确起点），控制点由切线计算保证位置与方向连续
+  const p0x=g.hit2X, p0y=hit2Y;
+  const p3x=g.spStartX, p3y=g.spStartY;
+  const span=Math.hypot(p3x-p0x,p3y-p0y)+g.s*0.14;
+  // P1：触地后轻微向上反弹并顺光环外围滑行
+  const p1x=p0x + g.s*0.09, p1y=p0y - g.s*0.095;
+  // P2：沿螺旋切线反推，保证汇入螺旋时方向完全一致
+  const p2x=p3x - g.spTanX*span*0.42, p2y=p3y - g.spTanY*span*0.42;
+
+  const u=1-e;
+  fx=u*u*u*p0x + 3*u*u*e*p1x + 3*u*e*e*p2x + e*e*e*p3x;
+  fy=u*u*u*p0y + 3*u*u*e*p1y + 3*u*e*e*p2y + e*e*e*p3y;
+  fr=mix(C.snowflakeBounceSize,26,e);
+  targetRotVel=mix(4.2,7.2,e);
+  floorReveal=clamp(e*0.35);
+  revealHeight=mix(-0.08,0.02,e);
+  attractDust=true;
+ }
+ // ---- 阶段 4B：3D 圆锥螺旋上升 4.5 圈，逐层点亮原有圣诞树 ----
+ else if(t<C.tSpiralEnd){
+  introState='SPIRAL';
+  const p=clamp((t-C.tTransEnd)/(C.tSpiralEnd-C.tTransEnd));
+  const ease=p<0.5 ? 2*p*p : 1-pow(-2*p+2,2)/2;
+  const ang=g.spiralStartAngle + ease*TAU*C.spiralTurns;
+  const rad=C.spiralBaseRadius*(1-ease);
+  const y3d=0.5 - ease*1.011;
+  const x3d=rad*cos(ang), z3d=rad*sin(ang);
+  const depth=z3d*g.ct - y3d*g.st;
+  const k=g.s/(1-depth/5);
+
+  fx=X+x3d*k;
+  fy=g.cy+(y3d*g.ct+z3d*g.st)*k;
+
+  // 三维景深与前后遮挡关系：绕到树身后方时变暗略小，前方清晰明亮
+  const frontFactor=smoothstepJS(-0.28,0.22,depth);
+  const depthScale=mix(0.76,1.22,frontFactor);
+  fr=mix(26,18,ease)*depthScale;
+  fAlpha=mix(0.45,1.0,frontFactor);
+  glowBoost=mix(0.08,0.36,frontFactor);
+  snowTiltPhase+=dt*3.8;
+  scaleX=0.84+0.16*cos(snowTiltPhase);
+
+  // 螺旋中段加速，接近树顶平滑减速
+  targetRotVel=mix(7.8,2.2,pow(p,1.6));
+  revealHeight=mix(0.02,1.05,ease);
+  floorReveal=clamp(0.35+ease*1.4);
+
+  // 局部星光增强跟随雪花高度上升
+  introBoostY=ease;
+  introBoostStrength=0.45*sin(p*PI);
+  attractDust=p<0.25;
+
+  // 基于 dt 的外围汇聚临时星尘（让圣诞树仿佛由星尘凝聚而成）
+  convergeAcc+=dt*(portrait?16:28);
+  while(convergeAcc>=1){
+   convergeAcc-=1;
+   const cp=allocParticle();
+   const ca=Math.random()*TAU, cr=g.s*(0.32+Math.random()*0.25);
+   cp.active=true; cp.age=0; cp.life=0.65+Math.random()*0.4;
+   cp.x=fx+cos(ca)*cr; cp.y=fy+sin(ca)*cr*0.55;
+   cp.vx=0; cp.vy=0; cp.tx=fx+(Math.random()-0.5)*28; cp.ty=fy+(Math.random()-0.5)*16;
+   cp.grav=0; cp.drag=2.5; cp.kind=4;
+   cp.r=0.9+Math.random()*1.4; cp.phase=Math.random()*TAU;
+   cp.col=pick(['#fffaff','#dcd2ff','#cfe4ff']);
+   cp.floorY=9999; cp.attract=false;
+  }
+ }
+ // ---- 阶段 5：雪花化为树顶十字星芒（短暂停留 -> 分支解体汇聚 -> 水平光束 -> 顶到底闪耀波）----
+ else if(t<C.tIgniteEnd){
+  introState='IGNITION';
+  const p=clamp((t-C.tSpiralEnd)/(C.tIgniteEnd-C.tSpiralEnd));
+  fx=X; fy=g.crownY;
+  revealHeight=1.2; floorReveal=1;
+  emitTrail=false;
+  targetRotVel=0;
+
+  if(p<0.18){
+   // 抵达树顶约 0.2 秒优雅停顿
+   fr=18*(1+0.12*(p/0.18));
+   fAlpha=1;
+   glowBoost=0.4+0.6*(p/0.18);
+  }else{
+   // 六角分支从末端碎裂成星尘并向中心汇聚
+   if(!introShattered){
+    introShattered=true;
+    spawnCrownShatter(X,g.crownY,22);
+   }
+   const ip=(p-0.18)/0.82;
+   fAlpha=pow(clamp(1-ip*2.4),1.6);
+   fr=mix(20,10,clamp(ip*2.2));
+   crownReveal=smoothstepJS(0.15,0.75,ip);
+
+   // 细腻的水平光束自然展开并柔和消退
+   const beamPulse=sin(clamp((ip-0.1)/0.75)*PI);
+   if(beamPulse>0.01){
+    ic.save(); ic.globalCompositeOperation='lighter';
+    halo(ic,X,g.crownY,g.s*0.62*beamPulse,'#efe8ff',0.46*beamPulse,0.012);
+    halo(ic,X,g.crownY,g.s*0.24*beamPulse,'#ffffff',0.58*beamPulse,0.022);
+    ic.restore();
+   }
+   // 由树顶向树底传播的轻微星光闪耀波（结束后归 -1 恢复原亮度）
+   if(ip>0.25){
+    introWaveY=mix(1.05,-0.15,(ip-0.25)/0.75);
+   }
+  }
+ }
+ // ---- 阶段 6：完整圣诞树与 12 张照片、界面错落浮现 ----
+ else if(t<C.tRevealEnd){
+  introState='REVEAL';
+  const p=clamp((t-C.tIgniteEnd)/(C.tRevealEnd-C.tIgniteEnd));
+  revealHeight=1.2; crownReveal=1; floorReveal=1;
+  giftsReveal=smoothstepJS(0.0,0.45,p);
+  photosReveal=smoothstepJS(0.14,0.86,p);
+  fAlpha=0; emitTrail=false;
+  // 各 UI 元素错开约 150ms 依次柔和浮现
+  if(!uiShownTitle && p>0.20){uiShownTitle=true;revealUIElement('title')}
+  if(!uiShownMeta  && p>0.36){uiShownMeta=true;revealUIElement('yearMark');revealUIElement('dateMark')}
+  if(!uiShownBar   && p>0.52){uiShownBar=true;revealUIElement('bar');revealUIElement('tools');revealUIElement('tip')}
+ }else{
+  finishIntro(); return;
+ }
+
+ // 连续角速度积分（所有阶段平滑过渡，绝不跳变）
+ snowRotVel=mix(snowRotVel,targetRotVel,1-exp(-dt*7.5));
+ snowRot+=snowRotVel*dt;
+
+ // 计算瞬时速度用于拖尾长度控制与 dt 采样
+ const safeDt=max(dt,0.001);
+ lastSnowVx=(fx-lastSnowX)/safeDt;
+ lastSnowVy=(fy-lastSnowY)/safeDt;
+ const speed=Math.hypot(lastSnowVx,lastSnowVy);
+ if(emitTrail){
+  sampleTrail(fx,fy,lastSnowVx,lastSnowVy,dt,speed);
+  // 沿拖尾按真实时间 dt 散落少量细碎星尘
+  trailSparkAcc+=dt*(portrait?26:42);
+  while(trailSparkAcc>=1){
+   trailSparkAcc-=1;
+   const tp=allocParticle();
+   tp.active=true; tp.age=0; tp.life=0.48+Math.random()*0.38;
+   tp.x=fx+(Math.random()-0.5)*10; tp.y=fy+(Math.random()-0.5)*10;
+   tp.vx=-lastSnowVx*0.06+(Math.random()-0.5)*22;
+   tp.vy=-lastSnowVy*0.06+10+Math.random()*18;
+   tp.grav=22; tp.drag=1.6;
+   tp.kind=Math.random()<0.16?2:0;
+   tp.r=0.85+Math.random()*1.45; tp.phase=Math.random()*TAU;
+   tp.col=pick(['#fffaff','#dfd4ff','#cfe4ff','#ffffff']);
+   tp.floorY=g.floorY; tp.attract=false;
+  }
+ }
+ lastSnowX=fx; lastSnowY=fy;
+
+ // 渲染顺序：湖面涟漪 -> 彗星拖尾 -> 冰晶粒子池 -> 雪花本体
+ drawLakeRings(dt);
+ drawCometTrail(dt);
+ updateAndDrawPool(dt,fx,fy,attractDust);
+ if(fAlpha>0.01)drawIntroSnowflake(fx,fy,fr,snowRot,fAlpha,scaleX,glowBoost);
+}
+
+// 点击/触摸雪花触发开场（防重复触发，彻底停止呼吸动画）
 if(introOverlay){
- introOverlay.addEventListener('click',()=>{
+ introOverlay.addEventListener('pointerdown',()=>{
   if(introState!=='WAITING')return;
-  introState='BOUNCE_ONE';introElapsed=0;introBounced1=false;introBounced2=false;
-  if(introHint)introHint.style.opacity='0';
-  spawnIntroSplash(W*0.5,H*0.46,32);
+  introState='BOUNCE_ONE'; introElapsed=0;
+  introBounced1=false; introBounced2=false; introShattered=false;
+  if(introHint)introHint.classList.add('fading');
+  // 点击瞬间向周围释放一圈细小银白色星尘
+  ensureIntroSprites();
+  const sx=W*0.5, sy=H*0.46;
+  for(let i=0;i<26;i++){
+   const p=allocParticle();
+   const a=(i/26)*TAU+Math.random()*0.2;
+   const spd=45+Math.random()*95;
+   p.active=true; p.age=0; p.life=0.65+Math.random()*0.4;
+   p.x=sx+cos(a)*14; p.y=sy+sin(a)*14;
+   p.vx=cos(a)*spd; p.vy=sin(a)*spd;
+   p.grav=18; p.drag=2.4; p.kind=Math.random()<0.2?2:0;
+   p.r=0.95+Math.random()*1.6; p.phase=Math.random()*TAU;
+   p.col=pick(['#ffffff','#e8dcff','#d4e8ff']);
+   p.floorY=H; p.attract=false;
+  }
  });
 }
 
@@ -1321,7 +1961,7 @@ function hit(x,y){
  return -1
 }
 stage.onpointerdown=e=>{
- if(e.button!==0)return;
+ if(introState!=='FINISHED'||e.button!==0)return;
  if(!$('settings').hidden){panel(false);return}
  const p={x:e.clientX,y:e.clientY};
  if(!pointers.size){origin=p;dragged=false}else dragged=true;
@@ -1329,6 +1969,7 @@ stage.onpointerdown=e=>{
  stage.style.cursor='grabbing'
 };
 stage.onpointermove=e=>{
+ if(introState!=='FINISHED')return;
  const q=pointers.get(e.pointerId),x=e.clientX,y=e.clientY;
  if(!q){stage.style.cursor=hit(x,y)>=0?'pointer':'grab';return}
  let d=pointers.size===2?gap():0;
@@ -1346,7 +1987,7 @@ function release(e){
  }
 }
 stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=release;
-stage.addEventListener('wheel',e=>{e.preventDefault();wantedZoom=clamp(wantedZoom*Math.exp(-e.deltaY*.001),.55,2.12)},{passive:false});
+stage.addEventListener('wheel',e=>{if(introState!=='FINISHED')return;e.preventDefault();wantedZoom=clamp(wantedZoom*Math.exp(-e.deltaY*.001),.55,2.12)},{passive:false});
 if(matchMedia('(pointer: coarse)').matches)$('tip').textContent='滑动旋转　·　双指缩放　·　轻触插画查看';
 document.addEventListener('pointerdown',e=>{
  if(!$('settings').hidden&&!$('settings').contains(e.target)&&!$('config').contains(e.target)&&e.target!==stage)panel(false)
@@ -1375,7 +2016,7 @@ let startX;
 $('picture').ontouchstart=e=>startX=e.touches[0].clientX;
 $('picture').ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(abs(dx)>40){e.preventDefault();$(dx<0?'next':'prev').click()}};
 document.addEventListener('keydown',e=>{
- if($('shareBox').open)return;
+ if($('shareBox').open||introState!=='FINISHED')return;
  if(e.key==='Escape'){
   if(focusedPhotoIndex>=0)focusPhoto(-1);else if(!$('settings').hidden)panel(false);else if(exploded)setExplodeState(false);
  }else if(focusedPhotoIndex>=0){
