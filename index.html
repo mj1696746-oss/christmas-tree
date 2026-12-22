@@ -64,6 +64,14 @@ hr{border:0;border-top:1px solid #ffffff28;margin:17px 0}
 #viewer{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:26px;background:radial-gradient(ellipse,#65548340,#070515e6)}
 #picture{position:relative;transform:rotate(-2deg);box-shadow:0 25px 65px #0008;animation:lift .32s ease-out}
 #picture canvas{display:block;width:min(68vw,49vh,440px);height:auto}
+#picture .video-card{width:min(68vw,49vh,440px);background:#fcfaf5;padding:6.25% 6.25% 5.5%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);color:#334155;text-align:center}
+#picture .video-frame{width:100%;aspect-ratio:1/1;background:#0a0b16;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#picture .video-frame video{width:100%;height:100%;object-fit:cover;display:block}
+#picture .video-caption{margin-top:14px;font:italic 600 clamp(16px,2.4vw,24px)/1.3 "Noto Sans SC",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-actions{display:flex;gap:8px;margin-top:12px}
+.media-actions button{flex:1;height:36px;border-radius:11px;font-size:13px;border:1px solid #f4e6ff45;background:#f4efff1a;color:#fff8ff}
+.media-actions button:hover{background:#f4efff;color:#1a1530;border-color:#f4efff}
+.media-actions #clearMediaBtn{flex:0 0 auto;padding:0 12px;color:#e5d8ff;background:transparent}
 @keyframes lift{from{transform:scale(.67) rotate(6deg);opacity:0}}
 #close{position:absolute;right:4%;top:4%}
 #viewer .row{gap:21px}
@@ -167,6 +175,8 @@ hr{border:0;border-top:1px solid #ffffff28;margin:17px 0}
 <input type="range" id="shine" min="0" max="150" value="80">
 <label class="row">自动旋转<input type="checkbox" id="spin" checked></label>
 <hr><div class="row"><span id="count">12 张冬日插画</span><button id="reset">复位视角</button></div>
+<div class="media-actions"><button id="uploadMediaBtn" data-icon="plus">添加照片 / 视频</button><button id="clearMediaBtn" hidden>恢复默认</button></div>
+<input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden>
 </section>
 
 <div id="pip" class="glass" hidden>
@@ -180,7 +190,7 @@ hr{border:0;border-top:1px solid #ffffff28;margin:17px 0}
 <section id="viewer" role="dialog" aria-modal="true" aria-label="记忆相册" hidden>
 <button id="close" class="round" data-icon="x" aria-label="放回树上"></button>
 <div id="picture"></div>
-<div class="row"><button class="round" data-icon="left" id="prev" aria-label="上一张"></button><span id="page"></span><button class="round" data-icon="right" id="next" aria-label="下一张"></button><button id="random" class="round" data-icon="shuffle" title="随机看照片" aria-label="随机看照片"></button></div>
+<div class="row"><button class="round" data-icon="left" id="prev" aria-label="上一张"></button><span id="page"></span><button class="round" data-icon="right" id="next" aria-label="下一张"></button><button id="random" class="round" data-icon="shuffle" title="随机看照片" aria-label="随机看照片"></button><button id="viewerUpload" class="round" data-icon="plus" title="添加照片或视频" aria-label="添加照片或视频"></button></div>
 </section>
 
 <div hidden class="glass" role="status" id="toast"></div>
@@ -203,7 +213,8 @@ const $=id=>document.getElementById(id), icons={
  magic:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM18 2v6m-3-3h6m-2 12v4m-2-2h4',
  images:'M6 5Q6 3 8 3H20Q22 3 22 5V16Q22 18 20 18H8Q6 18 6 16ZM2 7v12q0 3 3 3h13M6 15l5-5 4 4 3-3 4 4M18 7a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0',
  hand:'M7.5 12V5a1.55 1.55 0 0 1 3.1 0v5-7a1.55 1.55 0 0 1 3.1 0v7-6a1.55 1.55 0 0 1 3.1 0v7-4a1.55 1.55 0 0 1 3.1 0v8c0 9-9 9-12 5L2.7 13a1.8 1.8 0 0 1 2.7-2.3l2.1 2.1Z',
- shuffle:'M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 5-4m4-5q2-3 5-3h2m-3-3 3 3-3 3'
+ shuffle:'M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 5-4m4-5q2-3 5-3h2m-3-3 3 3-3 3',
+ plus:'M12 5v14M5 12h14'
 };
 for(const b of document.querySelectorAll('[data-icon]'))b.insertAdjacentHTML('afterbegin','<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[b.dataset.icon]+'"/></svg>');
 let toastID;
@@ -796,15 +807,40 @@ function renderTree(t){
   ctx.drawImage(galaxyLight,-size/2,-size/2,size,size);ctx.restore()
  }
 }
-// 统一管理默认照片数量（12 张）
+// 统一管理默认照片数量（12 张），上传超过 12 张时最多支持挂满 22 个预留位置
 const DEFAULT_PHOTO_COUNT = 12;
-const photoCount=()=>uploaded||DEFAULT_PHOTO_COUNT;
+const MAX_PHOTO_SLOTS = 22;
+const photoCount=()=>max(DEFAULT_PHOTO_COUNT, min(MAX_PHOTO_SLOTS, uploaded));
 const DEFAULT_CAPTIONS = [
- 'Merry Christmas', 'Winter Magic', '2026 Memories', 'Silent Night',
- 'Cozy Moments', 'Starlight Wish', 'Snowy Eve', 'Warm Cocoa',
- 'Joy & Peace', 'First Snow', 'Golden Glow', 'North Star'
+ '星夜雪屋','静谧极光','冬日暖灯','银霜松林',
+ '平安夜梦','初雪微光','炉火与茶','流星许愿',
+ '冰湖星月','雪落窗台','星河漫步','圣诞欢歌'
 ];
-function createPolaroidTexture(caption, index, customImage = null) {
+function postcard(c,n){
+ seed=901+n*137;
+ const skies=[
+  ['#090d22','#242957','#5a4c8a','#ffe9c6'],
+  ['#061426','#163a5f','#3d7ea6','#d8f6ff'],
+  ['#160b24','#3f1d52','#8a4678','#ffd6e7'],
+  ['#0b1320','#1f364d','#4b6b82','#ffe6b8']
+ ][n%4];
+ const g=c.createLinearGradient(0,32,0,480);
+ g.addColorStop(0,skies[0]);g.addColorStop(.56,skies[1]);g.addColorStop(1,skies[2]);
+ c.fillStyle=g;c.fillRect(32,32,448,448);
+ const mx=n%2?140+((n*37)%90):350-((n*29)%80),my=118+((n*23)%45);
+ halo(c,mx,my,86,skies[3],.48);dot(c,mx,my,21,skies[3]);
+ for(let i=0;i<90;i++){
+  c.globalAlpha=.25+.75*rand();
+  dot(c,40+rand()*432,42+rand()*250,.8+rand()*1.8,'#fffaff')
+ }
+ c.globalAlpha=1;
+ poly(c,[32,480,32,368,145,326,265,360,378,318,480,358,480,480],'#18223d');
+ poly(c,[32,480,32,412,170,392,330,406,480,390,480,480],'#d8e3f4');
+ for(let i=0;i<24;i++)pine(c,30+(i*71)%451,431,41+sin(i*9+n)**6*100,'#141c33','#e8eeff59');
+ const x=n%2?208:287;halo(c,x,400,150,'#ffc172',.34,.36);cabin(c,x,427,97);
+ for(const i of [57,102,452])pine(c,i,509,164+sin(i+n)**2*87,'#0b1227','#dccfed99');
+}
+function createPolaroidTexture(caption, index, customImage = null, isVideo = false) {
  const canvas = document.createElement('canvas');
  canvas.width = 512;
  canvas.height = 620;
@@ -820,11 +856,29 @@ function createPolaroidTexture(caption, index, customImage = null) {
  c.rect(imgX, imgY, imgW, imgH);
  c.clip();
  if (customImage) {
-  const scale = Math.max(imgW / customImage.width, imgH / customImage.height);
-  const drawW = customImage.width * scale, drawH = customImage.height * scale;
+  const srcW = customImage.videoWidth || customImage.width || 1;
+  const srcH = customImage.videoHeight || customImage.height || 1;
+  const scale = Math.max(imgW / srcW, imgH / srcH);
+  const drawW = srcW * scale, drawH = srcH * scale;
   c.drawImage(customImage, imgX + (imgW - drawW) / 2, imgY + (imgH - drawH) / 2, drawW, drawH);
  } else {
   postcard(c, index);
+ }
+ if (isVideo) {
+  c.fillStyle = 'rgba(8, 10, 26, 0.36)';
+  c.beginPath();
+  c.arc(256, 256, 54, 0, TAU);
+  c.fill();
+  c.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+  c.lineWidth = 4;
+  c.stroke();
+  c.fillStyle = '#ffffff';
+  c.beginPath();
+  c.moveTo(240, 230);
+  c.lineTo(286, 256);
+  c.lineTo(240, 282);
+  c.closePath();
+  c.fill();
  }
  c.restore();
  c.fillStyle = '#334155';
@@ -834,25 +888,79 @@ function createPolaroidTexture(caption, index, customImage = null) {
  c.fillText(caption, canvas.width / 2, 548, 445);
  return canvas;
 }
-function postcard(c,n){
- const pal=[['#122337','#bc727e','#ffbd99'],['#162c47','#42719c','#caefff'],['#281f45','#675d99','#ffd7e8'],['#113040','#296664','#ffecba']][n%4];
- const g=c.createLinearGradient(0,32,0,455);
- pal.forEach((col,j)=>g.addColorStop(j*.50,col));c.fillStyle=g;c.fillRect(30,30,452,452);
- const u=n%2?169:335;halo(c,u,153,145,'#ffdaa0',.56);dot(c,u,153,38,'#ffefd6');
- for(let i=0;i<150;i++)dot(c,32+(i*137+n*31)%449,32+(i*i*19+i*7)%442,1+sin(i*356)**4*2.8,'#fff8ffbf');
- for(let j=0;j<3;j++){
-  let path=[0,500];for(let i=0;i<530;i+=8)path.push(i,286+46*j+sin(i*.016+n+j*2)*37+sin(i*.053)*8);
-  path.push(540,520);poly(c,path,['#31355397','#242843ad','#181c32'][j])
- }
- for(let i=0;i<24;i++)pine(c,30+(i*71)%451,431,41+sin(i*9+n)**6*100,'#141c33','#e8eeff59');
- const x=n%2?208:287;halo(c,x,400,150,'#ffc172',.34,.36);cabin(c,x,427,97);
- for(const i of [57,102,452])pine(c,i,509,164+sin(i+n)**2*87,'#0b1227','#dccfed99');
-}
-function makeCard(n,img=null,name=DEFAULT_CAPTIONS[n]){
- let large=createPolaroidTexture(name,n,img),small=document.createElement('canvas');
+function makeCard(n,img=null,name=DEFAULT_CAPTIONS[n%DEFAULT_CAPTIONS.length],meta=null){
+ const prev=photos[n];
+ if(prev&&prev.objectUrl)try{URL.revokeObjectURL(prev.objectUrl)}catch{}
+ let large=createPolaroidTexture(name,n,img,Boolean(meta&&meta.isVideo)),small=document.createElement('canvas');
  small.width=144;small.height=174;
  let c=small.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(large,0,0,144,174);
- photos[n]={large,small}
+ photos[n]={large,small,caption:name,...(meta||{})}
+}
+function loadImageCard(slot,file,caption){
+ return new Promise(resolve=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{makeCard(slot,img,caption,{objectUrl:url});resolve(true)};
+  img.onerror=()=>{URL.revokeObjectURL(url);resolve(false)};
+  img.src=url
+ })
+}
+function loadVideoCard(slot,file,caption){
+ return new Promise(resolve=>{
+  const url=URL.createObjectURL(file),v=document.createElement('video');
+  v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  let settled=false;
+  const finish=(thumbVideo)=>{
+   if(settled)return;settled=true;
+   clearTimeout(timer);
+   makeCard(slot,thumbVideo,caption,{isVideo:true,videoUrl:url,objectUrl:url});
+   v.pause();v.removeAttribute('src');v.load();
+   resolve(true)
+  };
+  const timer=setTimeout(()=>finish(null),2800);
+  v.onloadeddata=()=>{
+   if(v.readyState>=2&&v.videoWidth>0){
+    try{v.currentTime=min(0.15,isFinite(v.duration)?v.duration*0.1:0)}catch{finish(v)}
+   }
+  };
+  v.onseeked=()=>finish(v.videoWidth>0?v:null);
+  v.onerror=()=>{clearTimeout(timer);if(!settled){settled=true;URL.revokeObjectURL(url);resolve(false)}}
+ })
+}
+function updateMediaCountUI(){
+ $('count').textContent=uploaded?`已上传 ${min(uploaded,MAX_PHOTO_SLOTS)} 个照片/视频`:`${DEFAULT_PHOTO_COUNT} 张冬日插画`;
+ $('clearMediaBtn').hidden=!uploaded
+}
+async function handleMediaUpload(fileList){
+ const files=Array.from(fileList||[]).filter(f=>f.type.startsWith('image/')||f.type.startsWith('video/'));
+ if(!files.length){toast('请选择图片或视频文件');return}
+ toast(`正在加载 ${files.length} 个文件...`);
+ let added=0,firstSlot=-1;
+ for(const file of files){
+  const slot=uploaded%MAX_PHOTO_SLOTS;
+  const caption=file.name.replace(/\.[^.]+$/,'').slice(0,22)||`Memory #${slot+1}`;
+  const ok=file.type.startsWith('video/')
+   ? await loadVideoCard(slot,file,caption)
+   : await loadImageCard(slot,file,caption);
+  if(ok){
+   if(firstSlot<0)firstSlot=slot;
+   uploaded++;added++;
+  }
+ }
+ $('mediaInput').value='';
+ if(!added){toast('未能读取所选文件，请更换常见图片或 MP4 视频格式');return}
+ updateMediaCountUI();
+ if(focusedPhotoIndex>=0&&firstSlot>=0)focusPhoto(firstSlot);
+ toast(`已添加 ${added} 个照片/视频到圣诞树`)
+}
+function resetDefaultMedia(){
+ for(let i=0;i<photos.length;i++){
+  if(photos[i]&&photos[i].objectUrl)try{URL.revokeObjectURL(photos[i].objectUrl)}catch{}
+ }
+ photos.length=0;uploaded=0;
+ for(let i=0;i<DEFAULT_PHOTO_COUNT;i++)makeCard(i);
+ updateMediaCountUI();
+ if(focusedPhotoIndex>=0)focusPhoto(0);
+ toast('已恢复默认 12 张冬日插画')
 }
 function start(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){$("spin").checked=false;$("snow").value="25";$("snow").oninput();$("shine").value="25";$("shine").oninput()}
@@ -1993,46 +2101,78 @@ document.addEventListener('pointerdown',e=>{
  if(!$('settings').hidden&&!$('settings').contains(e.target)&&!$('config').contains(e.target)&&e.target!==stage)panel(false)
 });
 let previousFocus=null;
+function stopViewerVideo(){
+ const v=$('picture').querySelector('video');
+ if(v){v.pause();v.removeAttribute('src');v.load()}
+}
 function focusPhoto(n){
  const open=n>=0;
  if($('shareBox').open)return;
+ stopViewerVideo();
  if(open&&focusedPhotoIndex<0)previousFocus=document.activeElement;
  focusedPhotoIndex=n;
  $('viewer').hidden=!open;
  $('shareBtn').inert=open;
  for(let id of ['bar','tools','settings'])$(id).inert=open;
  if(!open){previousFocus?.focus();return}
- panel(false);$('picture').replaceChildren(photos[n].large);
+ panel(false);
+ const item=photos[n];
+ if(item&&item.isVideo&&item.videoUrl){
+  const card=document.createElement('div');
+  card.className='video-card';
+  const frameBox=document.createElement('div');
+  frameBox.className='video-frame';
+  const vid=document.createElement('video');
+  vid.src=item.videoUrl;vid.controls=true;vid.autoplay=true;vid.playsInline=true;vid.loop=true;
+  frameBox.append(vid);
+  const cap=document.createElement('div');
+  cap.className='video-caption';cap.textContent=item.caption||'Christmas Video';
+  card.append(frameBox,cap);
+  $('picture').replaceChildren(card);
+  vid.play().catch(()=>{});
+ }else{
+  $('picture').replaceChildren(item.large);
+ }
  $('page').textContent=(n+1)+' / '+photoCount();
  $('close').focus({preventScroll:true})
 }
 $('album').onclick=()=>focusPhoto(0);
-$('prev').onclick=()=>focusPhoto((focusedPhotoIndex+photoCount()-1)%photoCount());
-$('next').onclick=()=>focusPhoto((focusedPhotoIndex+1)%photoCount());
-$('random').onclick=()=>focusPhoto((focusedPhotoIndex+1+floor(Math.random()*(photoCount()-1)))%photoCount());
 $('close').onclick=()=>focusPhoto(-1);
-$('viewer').onclick=e=>{if(e.target===$('viewer')||e.target.parentElement===$('picture'))focusPhoto(-1)};
-let startX;
-$('picture').ontouchstart=e=>startX=e.touches[0].clientX;
-$('picture').ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(abs(dx)>40){e.preventDefault();$(dx<0?'next':'prev').click()}};
+$('prev').onclick=()=>focusPhoto((focusedPhotoIndex-1+photoCount())%photoCount());
+$('next').onclick=()=>focusPhoto((focusedPhotoIndex+1)%photoCount());
+$('random').onclick=()=>{
+ const total=photoCount();
+ if(total<=1)return;
+ let idx=floor(Math.random()*total);
+ if(idx===focusedPhotoIndex)idx=(idx+1)%total;
+ focusPhoto(idx)
+};
+$('viewer').onclick=e=>{if(e.target===$('viewer'))focusPhoto(-1)};
 document.addEventListener('keydown',e=>{
- if($('shareBox').open||introState!=='FINISHED')return;
- if(e.key==='Escape'){
-  if(focusedPhotoIndex>=0)focusPhoto(-1);else if(!$('settings').hidden)panel(false);else if(exploded)setExplodeState(false);
- }else if(focusedPhotoIndex>=0){
-  if(e.key==='ArrowLeft')$('prev').click();
-  if(e.key==='ArrowRight')$('next').click()
- }
+ if(focusedPhotoIndex<0)return;
+ if(e.key==='Escape')focusPhoto(-1);
+ else if(e.key==='ArrowLeft')$('prev').click();
+ else if(e.key==='ArrowRight')$('next').click();
 });
-let audio=null,melodyTimer;
-const tune=[67,0,72,72,74,72,71,0,69,0,69,0,69,0,74,74,76,74,72,0,71,0,67,0,67,0,76,76,77,76,74,0,72,0,69,0,67,67,69,0,74,0,71,0,72,0,0,0];
-function bell(ac,n,at,v){
- for(const [multiple,level,length] of [[1,1,2.1],[2,.32,1.2],[3.01,.13,.72],[5,.04,.22]]){
-  const wave=ac.createOscillator(),g=ac.createGain();
-  wave.frequency.value=440*pow(2,(n-69)/12)*multiple;wave.connect(g);g.connect(ac.destination);
-  g.gain.setValueAtTime(.00001,at);g.gain.exponentialRampToValueAtTime(v*level,at+.012);
-  g.gain.exponentialRampToValueAtTime(.00001,at+length);wave.start(at);wave.stop(at+length+.02)
- }
+$('uploadMediaBtn').onclick=()=>$('mediaInput').click();
+$('viewerUpload').onclick=()=>$('mediaInput').click();
+$('clearMediaBtn').onclick=resetDefaultMedia;
+$('mediaInput').onchange=e=>handleMediaUpload(e.target.files);
+
+let audio=null,melodyTimer=0;
+const tune=[
+ 60,0,64,67,0,64, 69,0,65,69,0,65, 62,0,66,69,0,66, 67,0,62,71,0,67,
+ 72,0,67,64,0,67, 69,0,65,60,0,65, 67,0,62,64,65,62, 60,0,64,67,0,0
+];
+function bell(ac,note,at,vol){
+ const osc=ac.createOscillator(),gain=ac.createGain();
+ osc.type='triangle';
+ osc.frequency.setValueAtTime(440*pow(2,(note-69)/12),at);
+ gain.gain.setValueAtTime(0.0001,at);
+ gain.gain.linearRampToValueAtTime(vol,at+.015);
+ gain.gain.exponentialRampToValueAtTime(0.0001,at+.95);
+ osc.connect(gain);gain.connect(ac.destination);
+ osc.start(at);osc.stop(at+1.0)
 }
 function mute(){
  clearInterval(melodyTimer);if(audio)audio.close().catch(()=>{});audio=null;
